@@ -1,0 +1,120 @@
+local _, ns = ...
+
+local ROOT = "Interface\\AddOns\\ArenaHelper\\Sounds\\"
+local FRIENDLY = { "player", "party1", "party2" }
+local ENEMY = { "arena1", "arena2", "arena3" }
+
+ns.VOICE_PACKS = {
+    { key = "xyk", label = "夏一可" },
+    { key = "xyk125", label = "夏一可 1.25x" },
+    { key = "xyk150", label = "夏一可 1.5x" },
+    { key = "xx", label = "晓晓" },
+    { key = "xx125", label = "晓晓 1.25x" },
+    { key = "xx150", label = "晓晓 1.5x" },
+    { key = "en", label = "英语女声" },
+    { key = "en125", label = "英语女声 1.25x" },
+    { key = "en150", label = "英语女声 1.5x" },
+}
+
+local ALERTS = {
+    { key = "kingsbane", units = FRIENDLY, ids = { 385627 }, voice = "kingsbane" },
+    { key = "colossusSmash", units = FRIENDLY, ids = { 208086 }, voice = "colossusSmash" },
+    { key = "feint", units = ENEMY, ids = { 1966 }, voice = "Feint" },
+    { key = "grounding", units = ENEMY, ids = { 8178 }, voice = "Grounding" },
+    { key = "alterTimeDown", units = ENEMY, ids = { 342246, 110909 }, voice = "alterTimeDown", removed = true },
+    { key = "personal", units = { "player" }, ids = { 377362, 378464, 10060 }, file = "PS_Pop" },
+}
+
+local handles = {}
+local providers = {}
+local pending = false
+local scheduled = false
+
+function ns.VoiceFile(name)
+    return ROOT .. ns.db.sounds.pack .. "\\" .. name .. ".ogg"
+end
+
+function ns.SoundFile(name)
+    return ROOT .. name .. ".ogg"
+end
+
+local lastPlayed = {}
+function ns.PlayVoice(name)
+    local now = GetTime()
+    if lastPlayed[name] and now - lastPlayed[name] < 3 then return end
+    lastPlayed[name] = now
+    PlaySoundFile(ns.VoiceFile(name), "Master")
+end
+
+function ns.RegisterSoundProvider(fn)
+    table.insert(providers, fn)
+end
+
+function ns.AddAuraSound(unit, spellID, file, removed)
+    if not (C_UnitAuras and C_UnitAuras.AddAuraSound and Enum.UnitAuraSoundTrigger) then return end
+    local trigger = removed and Enum.UnitAuraSoundTrigger.Removed or Enum.UnitAuraSoundTrigger.Added
+    if trigger == nil then return end
+    local ok, handle = pcall(C_UnitAuras.AddAuraSound, trigger, {
+        unitToken = unit,
+        spellID = spellID,
+        soundFileName = file,
+        outputChannel = "Master",
+    })
+    if ok and handle then
+        table.insert(handles, handle)
+    elseif not ok then
+        ns.Log("AddAuraSound failed %s %s: %s", unit, spellID, handle)
+    end
+end
+
+local function Clear()
+    for i = #handles, 1, -1 do
+        C_UnitAuras.RemoveAuraSound(handles[i])
+        handles[i] = nil
+    end
+end
+
+local function Refresh()
+    if InCombatLockdown() then
+        pending = true
+        return
+    end
+    pending = false
+    Clear()
+    local s = ns.db.sounds
+    if not (ns.InArena() or s.everywhere) then
+        ns.Log("sounds cleared (not in arena)")
+        return
+    end
+    for _, alert in ipairs(ALERTS) do
+        if s[alert.key] then
+            local file = alert.voice and ns.VoiceFile(alert.voice) or ns.SoundFile(alert.file)
+            for _, unit in ipairs(alert.units) do
+                for _, id in ipairs(alert.ids) do
+                    ns.AddAuraSound(unit, id, file, alert.removed)
+                end
+            end
+        end
+    end
+    for _, provider in ipairs(providers) do
+        provider()
+    end
+    ns.Log("sounds registered: %d handles", #handles)
+end
+
+function ns.RefreshSounds()
+    if scheduled then return end
+    scheduled = true
+    C_Timer.After(0, function()
+        scheduled = false
+        Refresh()
+    end)
+end
+
+for _, event in ipairs({ "PLAYER_ENTERING_WORLD", "ARENA_PREP_OPPONENT_SPECIALIZATIONS", "GROUP_ROSTER_UPDATE", "PVP_MATCH_STATE_CHANGED" }) do
+    ns.On(event, ns.RefreshSounds)
+end
+
+ns.On("PLAYER_REGEN_ENABLED", function()
+    if pending then ns.RefreshSounds() end
+end)

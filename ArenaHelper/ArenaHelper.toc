@@ -1,0 +1,27 @@
+## Interface: 120107, 120105
+## Title: ArenaHelper
+## Notes: Lightweight arena nameplates and alerts.
+## Version: 0.3.5
+## SavedVariables: ArenaHelperDB
+## Dependencies: Blizzard_AuraContainer
+
+Core.lua
+Config.lua
+Common/AuraKit.lua
+Data/CrowdControl.lua
+CVars.lua
+Nameplates/Units.lua
+Nameplates/Plates.lua
+Nameplates/Widgets.lua
+Nameplates/Auras.lua
+Nameplates/DR.lua
+Alerts/Sounds.lua
+Alerts/HealerCC.lua
+RaidFrames/Hots.lua
+RaidFrames/CC.lua
+RaidFrames/Trinket.lua
+RaidFrames/ClassBuff.lua
+Frames/Portrait.lua
+Frames/Personal.lua
+Frames/ArenaOffensive.lua
+Settings.lua
