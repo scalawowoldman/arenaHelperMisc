@@ -50,7 +50,11 @@ local function UpdateFrame(frame)
     local inRange = unit == "player" or ns.Readable(UnitInRange(unit))
     local dead = ns.Readable(UnitIsDeadOrGhost(unit))
     local has = (connected and inRange and not dead) and HasBuff(unit) or nil
-    if has ~= false then
+    local missing = has == false
+    if marks[frame] and marks[frame]:IsShown() ~= missing then
+        ns.Log("classbuff %s missing=%s connected=%s range=%s dead=%s", unit, missing, connected, inRange, dead)
+    end
+    if not missing then
         if marks[frame] then marks[frame]:Hide() end
     else
         Mark(frame):Show()
