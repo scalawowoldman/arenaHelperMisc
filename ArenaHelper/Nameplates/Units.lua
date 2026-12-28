@@ -80,6 +80,13 @@ function ns.ArenaIndex(unit)
     return nil
 end
 
+function ns.EnemyHasClass(class)
+    for i = 1, 3 do
+        if ns.UnitClassToken("arena" .. i) == class then return true end
+    end
+    return false
+end
+
 local function ResetArenaCache()
     wipe(arenaSlotByName)
 end

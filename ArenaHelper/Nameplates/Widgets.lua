@@ -40,7 +40,10 @@ local function UpdateHealthText(state)
 end
 
 local function TotemType(unit)
-    if UnitChannelInfo(unit) ~= nil then return "psyfiend" end
+    if UnitChannelInfo(unit) ~= nil then
+        if IsActiveBattlefieldArena() and not ns.EnemyHasClass("PRIEST") then return "other" end
+        return "psyfiend"
+    end
     if UnitCastingInfo(unit) ~= nil then return "capacitor" end
     return "other"
 end
