@@ -56,7 +56,7 @@ end
 
 local function NameKey(unit)
     local name, realm = UnitName(unit)
-    if issecretvalue(name) or issecretvalue(realm) or not name or name == "" then return nil end
+    if issecretvalue(name) or issecretvalue(realm) or not name or name == "" or name == UNKNOWNOBJECT or name == UNKNOWN then return nil end
     if not realm or realm == "" then
         realm = GetNormalizedRealmName()
         if issecretvalue(realm) or not realm then return nil end
