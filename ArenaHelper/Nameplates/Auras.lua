@@ -61,7 +61,7 @@ local function EnsureEnemy(state)
     end
     local purgeable = a.enemyPurgeable and PurgeableFilter()
     if purgeable then
-        ns.AddAuraGroup(left, "Purgeable", purgeable, 3, COLORS.external)
+        ns.AddAuraGroup(left, "Purgeable", purgeable, 3, COLORS.external, { maxDuration = 60 })
     end
     if a.enemyBigCC then
         ns.AddAuraGroup(right, "CrowdControl", "HARMFUL|CROWD_CONTROL", max, COLORS.cc)
