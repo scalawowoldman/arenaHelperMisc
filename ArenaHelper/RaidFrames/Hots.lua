@@ -103,6 +103,7 @@ local function Setup()
             C_CVar.SetCVar("raidFramesDisplayBuffs", wanted)
         end
     end
+    ns.Log("raid hots mode=%s raidFramesDisplayBuffs=%s", mode, C_CVar.GetCVar("raidFramesDisplayBuffs"))
     ns.ForEachGroupFrame(function(frame)
         ShowFrameNumbers(frame)
         UpdateCustom(frame)
