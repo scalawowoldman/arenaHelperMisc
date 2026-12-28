@@ -162,6 +162,7 @@ local env = {
     wipe = function(t) for k in pairs(t) do t[k] = nil end return t end,
     unpack = table.unpack,
     PlaySoundFile = function() end,
+    GetLocale = function() return os.getenv("AH_LOCALE") or "enUS" end,
     CreateColor = function(r, g, b, a) return { GetRGBA = function() return r, g, b, a end } end,
 }
 local soundHandles = 0

@@ -1,4 +1,5 @@
 local _, ns = ...
+local L = ns.L
 
 local BASE = 32
 local CIRCLE_MASK = "Interface/Masks/CircleMaskScalable"
@@ -169,7 +170,7 @@ function ns.SetTestMode(on)
     for _, fn in ipairs(testCallbacks) do
         fn(ns.testMode)
     end
-    print("|cff33ccffArenaHelper|r: 测试模式" .. (ns.testMode and "开启（2 分钟后自动关闭）" or "关闭"))
+    print(L["|cff33ccffArenaHelper|r: test mode "] .. (ns.testMode and L["on (auto-off in 2 minutes)"] or L["off"]))
 end
 
 function ns.ToggleTestMode()

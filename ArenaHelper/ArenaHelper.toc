@@ -1,11 +1,13 @@
 ## Interface: 120107, 120105
 ## Title: ArenaHelper
 ## Notes: Lightweight arena nameplates and alerts.
-## Version: 0.3.5
+## Notes-zhCN: 轻量竞技场插件：姓名板控制与递减、图腾高亮、治疗被控提醒与语音播报。
+## Version: 0.4.0
 ## SavedVariables: ArenaHelperDB
 ## Dependencies: Blizzard_AuraContainer
 
 Core.lua
+Locales.lua
 Config.lua
 Common/AuraKit.lua
 Data/CrowdControl.lua

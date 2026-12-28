@@ -3,10 +3,26 @@ local _, ns = ...
 local Readable = ns.Readable
 
 local nonHunterPetTypes = {
-    ["Demon"] = true, ["Undead"] = true, ["Elemental"] = true,
+    ["Demon"] = true, ["Undead"] = true,
     ["恶魔"] = true, ["亡灵"] = true, ["元素生物"] = true,
     ["惡魔"] = true, ["不死族"] = true, ["元素"] = true,
+    ["Dämon"] = true, ["Untoter"] = true, ["Elementar"] = true,
+    ["Démon"] = true, ["Mort-vivant"] = true, ["Élémentaire"] = true,
+    ["Demonio"] = true, ["No-muerto"] = true,
+    ["Demônio"] = true, ["Morto-vivo"] = true, ["Elemental"] = true,
+    ["Демон"] = true, ["Нежить"] = true, ["Элементаль"] = true,
+    ["악마"] = true, ["언데드"] = true, ["정령"] = true,
 }
+
+ns.OnInit(function()
+    if not (C_CreatureInfo and C_CreatureInfo.GetCreatureTypeInfo) then return end
+    for _, typeID in ipairs({ 3, 4, 6 }) do
+        local info = C_CreatureInfo.GetCreatureTypeInfo(typeID)
+        if info and info.name then
+            nonHunterPetTypes[info.name] = true
+        end
+    end
+end)
 
 local arenaSlotByName = {}
 

@@ -1,4 +1,5 @@
 local _, ns = ...
+local L = ns.L
 
 local WINDOW = 20
 local ICON = 26
@@ -210,7 +211,7 @@ end
 function ns.PreviewDR()
     local plate = C_NamePlate.GetNamePlateForUnit("target")
     if not (plate and plate.UnitFrame) then
-        print("|cff33ccffArenaHelper|r: 先选中一个有姓名板的目标（比如木桩）")
+        print(L["|cff33ccffArenaHelper|r: target something with a nameplate first (e.g. a training dummy)"])
         return
     end
     local now = GetTime()

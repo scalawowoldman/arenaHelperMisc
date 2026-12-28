@@ -1,4 +1,5 @@
 local _, ns = ...
+local L = ns.L
 
 local PARTY = { "party1", "party2" }
 
@@ -30,7 +31,7 @@ end
 local function EnsureContainer(unit)
     if containers[unit] then return containers[unit] end
     local container = ns.NewAuraContainer(EnsureRoot(), "CENTER", false)
-    local opts = { circle = true, label = ns.db.healerCC.text and "治疗被控！" or nil, labelSize = 10 }
+    local opts = { circle = true, label = ns.db.healerCC.text and L["Healer CC'd!"] or nil, labelSize = 10 }
     ns.AddAuraSlot(container, "CrowdControl", "HARMFUL|CROWD_CONTROL", ns.AURA_COLORS.cc, opts)
     containers[unit] = container
     return container
@@ -74,7 +75,7 @@ function ns.PreviewHealerCC()
         label:SetFont(STANDARD_TEXT_FONT, 10, "OUTLINE")
         label:SetTextColor(1, 0.2, 0.2)
         label:SetPoint("TOP", preview, "BOTTOM", 0, -2)
-        label:SetText("治疗被控！（预览）")
+        label:SetText(L["Healer CC'd! (preview)"])
     end
     preview:Show()
     C_Timer.After(8, function() preview:Hide() end)

@@ -1,19 +1,20 @@
 local _, ns = ...
+local L = ns.L
 
 local ROOT = "Interface\\AddOns\\ArenaHelper\\Sounds\\"
 local FRIENDLY = { "player", "party1", "party2" }
 local ENEMY = { "arena1", "arena2", "arena3" }
 
 ns.VOICE_PACKS = {
-    { key = "xyk", label = "夏一可" },
-    { key = "xyk125", label = "夏一可 1.25x" },
-    { key = "xyk150", label = "夏一可 1.5x" },
-    { key = "xx", label = "晓晓" },
-    { key = "xx125", label = "晓晓 1.25x" },
-    { key = "xx150", label = "晓晓 1.5x" },
-    { key = "en", label = "英语女声" },
-    { key = "en125", label = "英语女声 1.25x" },
-    { key = "en150", label = "英语女声 1.5x" },
+    { key = "xyk", label = L["Xia Yike (zh)"] },
+    { key = "xyk125", label = L["Xia Yike (zh) 1.25x"] },
+    { key = "xyk150", label = L["Xia Yike (zh) 1.5x"] },
+    { key = "xx", label = L["Xiaoxiao (zh)"] },
+    { key = "xx125", label = L["Xiaoxiao (zh) 1.25x"] },
+    { key = "xx150", label = L["Xiaoxiao (zh) 1.5x"] },
+    { key = "en", label = L["English female"] },
+    { key = "en125", label = L["English female 1.25x"] },
+    { key = "en150", label = L["English female 1.5x"] },
 }
 
 local ALERTS = {
