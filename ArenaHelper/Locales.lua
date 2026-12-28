@@ -3,6 +3,16 @@ local _, ns = ...
 ns.L = setmetatable({}, { __index = function(_, key) return key end })
 
 local zh = {
+    ["commands"] = "命令",
+    ["Open settings"] = "打开设置",
+    ["Show this list"] = "显示本列表",
+    ["Toggle test mode (placeholder icons for layout, auto-off in 2 minutes)"] = "开关测试模式（假图标用来调位置，2 分钟后自动关闭）",
+    ["Turn debug log on / off"] = "开启 / 关闭调试日志",
+    ["Clear the debug log"] = "清空调试日志",
+    ["Write current nameplate state to the log"] = "把当前姓名板状态写进日志",
+    ["CPU usage of loaded addons"] = "各插件的 CPU 占用",
+    ["The log is written to SavedVariables/ArenaHelper.lua on /reload or logout."] = "日志在 /reload 或下线时写入 SavedVariables/ArenaHelper.lua。",
+    ["Pick a category on the left. Type /ah help for commands."] = "左侧选择功能分类。输入 /ah help 查看所有命令。",
     ["  Max per row"] = "  每排最多",
     ["Own debuff row without CC (replaces Blizzard debuffs)"] = "自绘 debuff 栏（不含控制，替换暴雪原生 debuff）",
     ["Healer CC'd!"] = "治疗被控！",

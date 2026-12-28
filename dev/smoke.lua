@@ -277,6 +277,7 @@ ns.SetTestMode(false)
 print("sound handles registered: " .. soundHandles)
 env.SlashCmdList.ARENAHELPER("dump")
 env.SlashCmdList.ARENAHELPER("cpu")
+env.SlashCmdList.ARENAHELPER("help")
 for _, plate in pairs(plates) do
     plate.UnitFrame.HealthBarsContainer.SetHeight(plate.UnitFrame.HealthBarsContainer, 5)
 end

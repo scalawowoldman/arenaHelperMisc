@@ -96,12 +96,31 @@ end
 
 SLASH_ARENAHELPER1 = "/ah"
 SLASH_ARENAHELPER2 = "/arenahelper"
+local HELP = {
+    { "/ah", "Open settings" },
+    { "/ah help", "Show this list" },
+    { "/ah test", "Toggle test mode (placeholder icons for layout, auto-off in 2 minutes)" },
+    { "/ah debug  /  /ah debug off", "Turn debug log on / off" },
+    { "/ah clearlog", "Clear the debug log" },
+    { "/ah dump", "Write current nameplate state to the log" },
+    { "/ah cpu", "CPU usage of loaded addons" },
+}
+
+local function PrintHelp()
+    local L = ns.L
+    print("|cff33ccffArenaHelper|r " .. L["commands"] .. ":")
+    for _, row in ipairs(HELP) do
+        print("  |cffffd100" .. row[1] .. "|r  " .. L[row[2]])
+    end
+    print("  " .. L["The log is written to SavedVariables/ArenaHelper.lua on /reload or logout."])
+end
+
 SlashCmdList.ARENAHELPER = function(msg)
     local cmd, arg = strsplit(" ", strtrim(msg or ""):lower(), 2)
     if cmd == "debug" then
         ns.db.debug = arg ~= "off"
         print("|cff33ccffArenaHelper|r: debug " .. (ns.db.debug and "on" or "off"))
-    elseif cmd == "clearlog" then
+    elseif cmd == "clearlog" or cmd == "clear" then
         wipe(ArenaHelperDB.log)
         print("|cff33ccffArenaHelper|r: log cleared")
     elseif cmd == "cpu" then
@@ -110,7 +129,9 @@ SlashCmdList.ARENAHELPER = function(msg)
         ns.ToggleTestMode()
     elseif cmd == "dump" then
         if ns.DumpPlates then ns.DumpPlates() end
-    else
+    elseif cmd == "" then
         ns.OpenSettings()
+    else
+        PrintHelp()
     end
 end

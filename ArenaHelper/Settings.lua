@@ -341,7 +341,7 @@ local function BuildPage(name, note, items)
 end
 
 local function Build()
-    local main = BuildPage("ArenaHelper", L["Pick a category on the left. Commands: /ah debug  /ah dump  /ah cpu  /ah test"], {})
+    local main = BuildPage("ArenaHelper", L["Pick a category on the left. Type /ah help for commands."], {})
     category = Settings.RegisterCanvasLayoutCategory(main, main.name)
     for _, page in ipairs(PAGES) do
         local panel = BuildPage(page.name, page.note, page.items)

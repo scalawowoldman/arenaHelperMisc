@@ -8,7 +8,8 @@
 - `/ah dump` 把当前姓名板状态写进日志
 - `/ah cpu` 列出各插件 CPU 占用
 - `/ah test` 测试模式（假图标，用来调位置）
-- `/ah clearlog` 清空日志
+- `/ah clearlog`（或 `/ah clear`）清空日志
+- `/ah help` 列出所有命令
 
 测完 `/reload`，把 `WTF/Account/<账号>/SavedVariables/ArenaHelper.lua` 发过来，有报错就贴 BugSack。
 
