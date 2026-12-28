@@ -62,7 +62,10 @@ local function Update(frame)
         return
     end
     local duration = Duration(unit)
-    ns.Log("trinket %s frame=%s duration=%s", unit, frame:GetName(), duration ~= nil)
+    if (duration ~= nil) ~= icon.hadDuration then
+        icon.hadDuration = duration ~= nil
+        ns.Log("trinket %s frame=%s duration=%s", unit, frame:GetName(), icon.hadDuration)
+    end
     if duration and icon.cooldown.SetCooldownFromDurationObject then
         icon.cooldown:SetCooldownFromDurationObject(duration, true)
     else

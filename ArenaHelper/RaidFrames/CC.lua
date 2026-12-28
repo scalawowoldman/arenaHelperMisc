@@ -5,9 +5,11 @@ local roots = {}
 
 function ns.IsGroupFrame(frame)
     if issecretvalue(frame) or frame:IsForbidden() then return false end
+    local name = frame:GetName()
+    if not name or not (name:find("^CompactPartyFrameMember%d") or name:find("^CompactRaidFrame%d") or name:find("^CompactRaidGroup%dMember%d")) then return false end
     local unit = frame.unit
     if not unit or issecretvalue(unit) then return false end
-    return unit == "player" or unit:find("^party") ~= nil or unit:find("^raid") ~= nil
+    return unit == "player" or unit:find("^party%d+$") ~= nil or unit:find("^raid%d+$") ~= nil
 end
 
 local function Place(frame)
