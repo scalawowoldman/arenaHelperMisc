@@ -260,7 +260,7 @@ Fire("GROUP_ROSTER_UPDATE")
 Fire("UNIT_AURA", "player")
 ns.db.raidHots.mode = "custom"
 ns.RefreshRaidHots()
-for _, fn in pairs({ ns.RefreshSounds, ns.RefreshClassBuff, ns.RefreshPortraits, ns.RefreshPersonal, ns.RefreshArenaOffensive }) do fn() end
+for _, fn in pairs({ ns.RefreshSounds, ns.RefreshClassBuff, ns.RefreshPortraits, ns.RefreshPersonal }) do fn() end
 env.C_NamePlate.SetNamePlateSize = function(w, h) assert(w and h) end
 ns.ApplyPlateSize()
 ns.PreviewHealerCC()

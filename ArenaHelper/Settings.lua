@@ -146,8 +146,6 @@ local PAGES = {
             { key = "personal.size", label = L["  Size"], min = 20, max = 80, step = 1 },
             { key = "personal.x", label = L["  X position"], min = -800, max = 800, step = 5 },
             { key = "personal.y", label = L["  Y position"], min = -500, max = 500, step = 5 },
-            { key = "arenaOffensive.enabled", label = L["Enemy offensives next to sArena frames"] },
-            { key = "arenaOffensive.size", label = L["  Size"], min = 16, max = 60, step = 1 },
         },
     },
     {
@@ -200,8 +198,6 @@ local function Set(path, value)
         ns.RefreshPortraits()
     elseif section == "personal" then
         ns.RefreshPersonal()
-    elseif section == "arenaOffensive" then
-        ns.RefreshArenaOffensive()
     end
 end
 

@@ -131,10 +131,6 @@ ns.defaults = {
         x = 0,
         y = 180,
     },
-    arenaOffensive = {
-        enabled = true,
-        size = 30,
-    },
 }
 
 ns.SCHEMA = 4

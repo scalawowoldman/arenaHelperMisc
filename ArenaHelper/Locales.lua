@@ -124,7 +124,6 @@ local zh = {
     ["  Focus"] = "  焦点",
     ["  Pet"] = "  宠物",
     ["Personal buff icons (Precognition / Nullifying Shroud / Power Infusion)"] = "个人 buff 图标（预知 / 无效化护罩 / 能量灌注）",
-    ["Enemy offensives next to sArena frames"] = "sArena 框体旁显示敌方爆发",
     ["Debug"] = "调试",
     ["Write debug log (saved to SavedVariables on /reload)"] = "记录调试日志（/reload 后在 SavedVariables 里）",
     ["Below bar"] = "血条下方",
