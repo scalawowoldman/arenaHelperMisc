@@ -46,10 +46,11 @@ local function UpdateFrame(frame)
         if marks[frame] then marks[frame]:Hide() end
         return
     end
-    local has = HasBuff(unit)
-    if has == nil then return end
+    local connected = ns.Readable(UnitIsConnected(unit))
+    local inRange = unit == "player" or ns.Readable(UnitInRange(unit))
     local dead = ns.Readable(UnitIsDeadOrGhost(unit))
-    if has or dead then
+    local has = (connected and inRange and not dead) and HasBuff(unit) or nil
+    if has ~= false then
         if marks[frame] then marks[frame]:Hide() end
     else
         Mark(frame):Show()
@@ -65,7 +66,6 @@ local function UpdateAll()
         for _, mark in pairs(marks) do mark:Hide() end
         return
     end
-    if InCombatLockdown() then return end
     ns.ForEachGroupFrame(UpdateFrame)
 end
 
@@ -94,6 +94,9 @@ ns.OnInit(function()
     for _, units in ipairs(pairsOfUnits) do
         local watcher = CreateFrame("Frame")
         watcher:RegisterUnitEvent("UNIT_AURA", units[1], units[2])
+        watcher:RegisterUnitEvent("UNIT_IN_RANGE_UPDATE", units[1], units[2])
+        watcher:RegisterUnitEvent("UNIT_CONNECTION", units[1], units[2])
+        watcher:RegisterUnitEvent("UNIT_FLAGS", units[1], units[2])
         watcher:SetScript("OnEvent", function()
             if not InCombatLockdown() then Schedule() end
         end)
