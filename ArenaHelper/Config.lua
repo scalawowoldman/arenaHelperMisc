@@ -94,6 +94,13 @@ ns.defaults = {
         x = 0,
         y = 0,
     },
+    raidDebuffs = {
+        enabled = true,
+        size = 24,
+        max = 3,
+        x = 2,
+        y = 2,
+    },
     trinket = {
         enabled = true,
         size = 28,
