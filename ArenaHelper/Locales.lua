@@ -3,6 +3,7 @@ local _, ns = ...
 ns.L = setmetatable({}, { __index = function(_, key) return key end })
 
 local zh = {
+    ["  Max per row"] = "  每排最多",
     ["Own debuff row without CC (replaces Blizzard debuffs)"] = "自绘 debuff 栏（不含控制，替换暴雪原生 debuff）",
     ["Healer CC'd!"] = "治疗被控！",
     ["Healer CC'd! (preview)"] = "治疗被控！（预览）",

@@ -20,27 +20,31 @@ local function Ensure(frame)
     local root = ns.NewRoot(frame, d.size, frame:GetFrameStrata())
     root:SetFrameLevel(frame:GetFrameLevel() + 6)
     roots[frame] = root
-    local container = ns.NewAuraContainer(root, "RIGHT", false)
-    ns.AddAuraGroup(container, "Dispellable", "HARMFUL|!CROWD_CONTROL|RAID", d.max, ns.AURA_COLORS.external)
-    ns.AddAuraGroup(container, "Other", "HARMFUL|!CROWD_CONTROL|!RAID", d.max, ns.AURA_COLORS.none, { maxDuration = 60 })
-    containers[frame] = container
-    return container
+    local upper = CreateFrame("Frame", nil, root)
+    upper:SetSize(1, 1)
+    upper:SetPoint("CENTER", root, "CENTER", 0, ns.AURA_BASE + 2)
+    local lower = ns.NewAuraContainer(root, "RIGHT", false)
+    ns.AddAuraGroup(lower, "Dispellable", "HARMFUL|!CROWD_CONTROL|RAID", d.max, ns.AURA_COLORS.external)
+    local top = ns.NewAuraContainer(upper, "RIGHT", false)
+    ns.AddAuraGroup(top, "Other", "HARMFUL|!CROWD_CONTROL|!RAID", d.max, ns.AURA_COLORS.none, { maxDuration = 60 })
+    containers[frame] = { lower, top }
+    return containers[frame]
 end
 
 local function Update(frame)
-    if not ns.IsGroupFrame(frame) then
-        if containers[frame] then containers[frame]:Hide() end
-        return
-    end
-    if ns.db.raidDebuffs.enabled then
-        local container = Ensure(frame)
+    local list = containers[frame]
+    if not ns.IsGroupFrame(frame) or not ns.db.raidDebuffs.enabled then
+        if list then
+            for _, container in ipairs(list) do container:Hide() end
+        end
+        if not ns.IsGroupFrame(frame) then return end
+    else
+        list = Ensure(frame)
         Place(frame)
-        ns.ActivateContainer(container, frame.unit)
-    elseif containers[frame] then
-        containers[frame]:Hide()
+        for _, container in ipairs(list) do ns.ActivateContainer(container, frame.unit) end
     end
     if ns.testMode and ns.db.raidDebuffs.enabled then
-        ns.ShowPlaceholders(roots[frame], { 589, 172 }, "RIGHT", ns.AURA_COLORS.external)
+        ns.ShowPlaceholders(roots[frame], { 589, 172, 8921 }, "RIGHT", ns.AURA_COLORS.external)
     elseif roots[frame] then
         ns.HidePlaceholders(roots[frame])
     end

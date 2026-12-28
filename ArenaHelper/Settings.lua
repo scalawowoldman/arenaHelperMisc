@@ -117,7 +117,7 @@ local PAGES = {
             { key = "raidCC.y", label = L["  Y offset"], min = -60, max = 60, step = 1 },
             { key = "raidDebuffs.enabled", label = L["Own debuff row without CC (replaces Blizzard debuffs)"] },
             { key = "raidDebuffs.size", label = L["  Size"], min = 14, max = 48, step = 1 },
-            { key = "raidDebuffs.max", label = L["  Max per group"], min = 1, max = 6, step = 1 },
+            { key = "raidDebuffs.max", label = L["  Max per row"], min = 1, max = 6, step = 1 },
             { key = "raidDebuffs.x", label = L["  X offset"], min = -30, max = 100, step = 1 },
             { key = "raidDebuffs.y", label = L["  Y offset"], min = -30, max = 60, step = 1 },
             { key = "raidHots.mode", label = L["HoT countdown"], choices = "HOT_MODES" },
