@@ -102,7 +102,7 @@ ns.OnInit(function()
         watcher:RegisterUnitEvent("UNIT_CONNECTION", units[1], units[2])
         watcher:RegisterUnitEvent("UNIT_FLAGS", units[1], units[2])
         watcher:SetScript("OnEvent", function()
-            if not InCombatLockdown() then Schedule() end
+            Schedule()
         end)
         table.insert(watchers, watcher)
     end
