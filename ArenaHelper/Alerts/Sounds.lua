@@ -4,6 +4,21 @@ local L = ns.L
 local ROOT = "Interface\\AddOns\\ArenaHelper\\Sounds\\"
 local FRIENDLY = { "player", "party1", "party2" }
 local ENEMY = { "arena1", "arena2", "arena3" }
+local ENEMY_PETS = { "arenapet1", "arenapet2", "arenapet3" }
+local ENEMY_ALL = { "arena1", "arena2", "arena3", "arenapet1", "arenapet2", "arenapet3" }
+
+ns.CUSTOM_SOUNDS = {
+    { key = "PS_Alert", label = "Alert" },
+    { key = "PS_Chime", label = "Chime" },
+    { key = "PS_Horn", label = "Horn" },
+    { key = "PS_Impact", label = "Impact" },
+    { key = "PS_Ping", label = "Ping" },
+    { key = "PS_Pop", label = "Pop" },
+    { key = "PS_Radar", label = "Radar" },
+    { key = "PS_Shock", label = "Shock" },
+    { key = "PS_Swoosh", label = "Swoosh" },
+    { key = "PS_Warm", label = "Warm" },
+}
 
 ns.VOICE_PACKS = {
     { key = "xyk", label = L["Xia Yike (zh)"] },
@@ -22,6 +37,8 @@ local ALERTS = {
     { key = "colossusSmash", units = FRIENDLY, ids = { 208086 }, voice = "colossusSmash" },
     { key = "feint", units = ENEMY, ids = { 1966 }, voice = "Feint" },
     { key = "grounding", units = ENEMY, ids = { 8178 }, voice = "Grounding" },
+    { key = "darkTransformation", units = ENEMY_PETS, ids = { 1233448 }, voice = "DarkTransformation" },
+    { key = "darkTransformation", units = ENEMY, ids = { 377588, 1242654 }, voice = "DarkTransformation" },
     { key = "alterTimeDown", units = ENEMY, ids = { 342246, 110909 }, voice = "alterTimeDown", removed = true },
     { key = "personal", units = { "player" }, ids = { 377362, 378464, 10060 }, file = "PS_Pop" },
 }
@@ -95,6 +112,17 @@ local function Refresh()
                     ns.AddAuraSound(unit, id, file, alert.removed)
                 end
             end
+        end
+    end
+    local customFile = ns.SoundFile(s.customSound or "PS_Alert")
+    for id in tostring(s.customEnemy or ""):gmatch("%d+") do
+        for _, unit in ipairs(ENEMY_ALL) do
+            ns.AddAuraSound(unit, tonumber(id), customFile)
+        end
+    end
+    for id in tostring(s.customFriendly or ""):gmatch("%d+") do
+        for _, unit in ipairs(FRIENDLY) do
+            ns.AddAuraSound(unit, tonumber(id), customFile)
         end
     end
     for _, provider in ipairs(providers) do

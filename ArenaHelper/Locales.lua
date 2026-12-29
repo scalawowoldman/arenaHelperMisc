@@ -3,6 +3,11 @@ local _, ns = ...
 ns.L = setmetatable({}, { __index = function(_, key) return key end })
 
 local zh = {
+    ["Enemy Dark Transformation"] = "敌方黑暗突变",
+    ["Custom alerts"] = "自定义提示（技能 ID 逗号分隔，可用 idTip 查 ID）",
+    ["Enemy gains (spell IDs)"] = "敌方获得",
+    ["My team gains (spell IDs)"] = "我方获得",
+    ["Sound"] = "提示音",
     ["  Extra spell IDs (comma separated, /reload)"] = "  额外技能 ID（逗号分隔，改后 /reload）",
     ["  Upper row"] = "  上排",
     ["Important debuffs only"] = "只显示重要 debuff",

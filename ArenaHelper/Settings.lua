@@ -94,7 +94,12 @@ local PAGES = {
             { key = "sounds.psyfiend", label = L["Enemy Psyfiend (when its nameplate appears)"] },
             { key = "sounds.alterTimeDown", label = L["Enemy Alter Time ends"] },
             { key = "sounds.personal", label = L["I gain Precognition / Nullifying Shroud / Power Infusion (pop)"] },
+            { key = "sounds.darkTransformation", label = L["Enemy Dark Transformation"] },
             { key = "sounds.healerCC", label = L["Healer-in-CC voice"] },
+            { header = L["Custom alerts"] },
+            { key = "sounds.customEnemy", label = L["Enemy gains (spell IDs)"], text = true },
+            { key = "sounds.customFriendly", label = L["My team gains (spell IDs)"], text = true },
+            { key = "sounds.customSound", label = L["Sound"], choices = "CUSTOM_SOUNDS" },
             { key = "sounds.everywhere", label = L["Also enable outside arena (testing)"] },
         },
     },
@@ -189,6 +194,11 @@ local function Set(path, value)
         ns.RefreshHealerCC()
     elseif section == "sounds" then
         ns.RefreshSounds()
+        if path == "sounds.customSound" then
+            PlaySoundFile(ns.SoundFile(value), "Master")
+        elseif path == "sounds.pack" then
+            PlaySoundFile(ns.VoiceFile("HealerCcAlert"), "Master")
+        end
     elseif section == "raidDebuffs" then
         ns.RefreshRaidDebuffs()
     elseif section == "trinket" then
