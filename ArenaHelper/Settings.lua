@@ -119,6 +119,7 @@ local PAGES = {
             { key = "raidCC.x", label = L["  X offset"], min = -100, max = 100, step = 1 },
             { key = "raidCC.y", label = L["  Y offset"], min = -60, max = 60, step = 1 },
             { key = "raidDebuffs.enabled", label = L["Own debuff row without CC (replaces Blizzard debuffs)"] },
+            { key = "raidDebuffs.other", label = L["  Upper row"], choices = "DEBUFF_OTHER_MODES" },
             { key = "raidDebuffs.size", label = L["  Size"], min = 14, max = 48, step = 1 },
             { key = "raidDebuffs.max", label = L["  Max per row"], min = 1, max = 6, step = 1 },
             { key = "raidDebuffs.x", label = L["  X offset"], min = -30, max = 100, step = 1 },
@@ -242,6 +243,12 @@ local function Slider(parent, item, y)
     end)
     return 48
 end
+
+ns.DEBUFF_OTHER_MODES = {
+    { key = "important", label = L["Important debuffs only"] },
+    { key = "all", label = L["All debuffs under 60s"] },
+    { key = "off", label = L["Disabled"] },
+}
 
 ns.PURGE_MODES = {
     { key = "auto", label = L["When enemy has a Resto Druid"] },

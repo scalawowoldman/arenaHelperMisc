@@ -25,9 +25,13 @@ local function Ensure(frame)
     upper:SetPoint("CENTER", root, "CENTER", 0, ns.AURA_BASE + 2)
     local lower = ns.NewAuraContainer(root, "RIGHT", false)
     ns.AddAuraGroup(lower, "Dispellable", "HARMFUL|!CROWD_CONTROL|RAID", d.max, ns.AURA_COLORS.external)
-    local top = ns.NewAuraContainer(upper, "RIGHT", false)
-    ns.AddAuraGroup(top, "Other", "HARMFUL|!CROWD_CONTROL|!RAID", d.max, ns.AURA_COLORS.none, { maxDuration = 60 })
-    containers[frame] = { lower, top }
+    containers[frame] = { lower }
+    if d.other ~= "off" then
+        local top = ns.NewAuraContainer(upper, "RIGHT", false)
+        local filter = d.other == "all" and "HARMFUL|!CROWD_CONTROL|!RAID" or "HARMFUL|IMPORTANT|!CROWD_CONTROL|!RAID"
+        ns.AddAuraGroup(top, "Other", filter, d.max, ns.AURA_COLORS.important, { maxDuration = 60 })
+        table.insert(containers[frame], top)
+    end
     return containers[frame]
 end
 

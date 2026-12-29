@@ -101,6 +101,7 @@ ns.defaults = {
     },
     raidDebuffs = {
         enabled = true,
+        other = "important",
         size = 24,
         max = 3,
         x = 2,

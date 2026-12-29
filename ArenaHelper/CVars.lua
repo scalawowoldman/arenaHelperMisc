@@ -44,6 +44,7 @@ function ns.ApplyCVars()
     if c.classColors then
         Set("nameplateShowClassColor", 1)
         Set("nameplateShowFriendlyClassColor", 1)
+        Set("pvpFramesDisplayClassColor", 1)
     end
     if c.friendlyNameOnly then
         Set("nameplateShowOnlyNameForFriendlyPlayerUnits", 1)

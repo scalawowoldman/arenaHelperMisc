@@ -3,6 +3,9 @@ local _, ns = ...
 ns.L = setmetatable({}, { __index = function(_, key) return key end })
 
 local zh = {
+    ["  Upper row"] = "  上排",
+    ["Important debuffs only"] = "只显示重要 debuff",
+    ["All debuffs under 60s"] = "全部 60 秒内 debuff",
     ["Purgeable buffs (Lifebloom)"] = "可驱散 buff（看生命绽放）",
     ["Show"] = "显示",
     ["When enemy has a Resto Druid"] = "对面有奶德时",

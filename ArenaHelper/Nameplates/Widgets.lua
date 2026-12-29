@@ -282,6 +282,7 @@ function ns.UpdateTotem(uf, state)
     state.totemType = kind
     local color = TOTEM_COLORS[kind]
     uf.healthBar:SetStatusBarColor(color[1], color[2], color[3])
+    uf.healthBar.r, uf.healthBar.g, uf.healthBar.b = nil, nil, nil
     if uf.name then uf.name:SetVertexColor(color[1], color[2], color[3]) end
     local size = p.totemIconSize
     w.totemIcon:SetSize(size, size)
@@ -335,7 +336,13 @@ ns.RegisterPlateModule({
         local w = state.w
         if w then HideAll(w) end
         RestoreHidden(uf, state)
-        if uf.name then uf.name:SetAlpha(1) end
+        if uf.name then
+            uf.name:SetAlpha(1)
+            uf.name:SetVertexColor(1, 1, 1)
+        end
+        if state.totemType and uf.healthBar then
+            uf.healthBar.r, uf.healthBar.g, uf.healthBar.b = nil, nil, nil
+        end
         if targetState == state then targetState = nil end
         state.arenaIndex = nil
         state.totemType = nil
@@ -348,6 +355,7 @@ ns.RegisterPlateModule({
         if state.kind == "enemyTotem" and state.totemType and not state.hidden then
             local color = TOTEM_COLORS[state.totemType]
             uf.healthBar:SetStatusBarColor(color[1], color[2], color[3])
+            uf.healthBar.r, uf.healthBar.g, uf.healthBar.b = nil, nil, nil
         end
     end,
     Reset = function(uf, state)
