@@ -3,6 +3,7 @@ local _, ns = ...
 ns.L = setmetatable({}, { __index = function(_, key) return key end })
 
 local zh = {
+    ["  Extra spell IDs (comma separated, /reload)"] = "  额外技能 ID（逗号分隔，改后 /reload）",
     ["  Upper row"] = "  上排",
     ["Important debuffs only"] = "只显示重要 debuff",
     ["All debuffs under 60s"] = "全部 60 秒内 debuff",
@@ -146,7 +147,7 @@ local zh = {
     ["Top left"] = "左上角",
     ["Bottom left"] = "左下角",
     ["Blizzard frames + countdown numbers"] = "暴雪原生 + 显示倒计时数字",
-    ["Custom (full HoT list)"] = "自绘（我放的 60 秒内 buff）",
+    ["Custom (full HoT list)"] = "自绘（HoT 白名单）",
     ["Off"] = "不处理",
     ["Pick a category on the left. Commands: /ah debug  /ah dump  /ah cpu  /ah test"] = "左侧选择功能分类。命令：/ah debug  /ah dump  /ah cpu  /ah test",
 }

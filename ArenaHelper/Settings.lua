@@ -125,6 +125,7 @@ local PAGES = {
             { key = "raidDebuffs.x", label = L["  X offset"], min = -30, max = 100, step = 1 },
             { key = "raidDebuffs.y", label = L["  Y offset"], min = -30, max = 60, step = 1 },
             { key = "raidHots.mode", label = L["HoT countdown"], choices = "HOT_MODES" },
+            { key = "raidHots.extraIds", label = L["  Extra spell IDs (comma separated, /reload)"], text = true },
             { key = "raidHots.size", label = L["  Custom icon size"], min = 12, max = 36, step = 1 },
             { key = "raidHots.max", label = L["  Custom max icons"], min = 1, max = 10, step = 1 },
             { key = "raidHots.x", label = L["  HoT X offset"], min = -100, max = 30, step = 1 },
@@ -307,6 +308,28 @@ local function Choice(parent, item, y)
     return 30
 end
 
+local function TextBox(parent, item, y)
+    local label = parent:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
+    label:SetPoint("TOPLEFT", 20, y - 4)
+    label:SetText(item.label)
+    local box = CreateFrame("EditBox", nil, parent, "InputBoxTemplate")
+    box:SetSize(220, 20)
+    box:SetPoint("LEFT", label, "RIGHT", 10, 0)
+    box:SetAutoFocus(false)
+    box:SetText(Get(item.key) or "")
+    local function Commit(self)
+        Set(item.key, self:GetText())
+        self:ClearFocus()
+    end
+    box:SetScript("OnEnterPressed", Commit)
+    box:SetScript("OnEditFocusLost", function(self) Set(item.key, self:GetText()) end)
+    box:SetScript("OnEscapePressed", function(self)
+        self:SetText(Get(item.key) or "")
+        self:ClearFocus()
+    end)
+    return 30
+end
+
 local function ActionButton(parent, item, y)
     local button = CreateFrame("Button", nil, parent, "UIPanelButtonTemplate")
     button:SetSize(160, 22)
@@ -340,6 +363,8 @@ local function BuildPage(name, note, items)
             y = y - 32
         elseif item.choices then
             y = y - Choice(content, item, y)
+        elseif item.text then
+            y = y - TextBox(content, item, y)
         elseif item.button then
             y = y - ActionButton(content, item, y)
         elseif item.min then

@@ -1,5 +1,22 @@
 local _, ns = ...
 
+local HOT_IDS = {
+    774, 155777, 8936, 33763, 188550, 48438, 102352, 200389, 207386, 391891, 383193, 102342, 157982,
+    366155, 364343, 355941, 373267, 409895,
+    139, 194384, 17, 41635, 77489,
+    61295, 974, 383648, 382024,
+    119611, 124682, 115175, 450769, 116849,
+    53563, 156910, 287280, 200025,
+}
+
+local function SpellSet()
+    local set = ns.SetSpellSet(HOT_IDS)
+    for id in tostring(ns.db.raidHots.extraIds or ""):gmatch("%d+") do
+        set[tonumber(id)] = true
+    end
+    return set
+end
+
 local containers = {}
 local roots = {}
 local blizzardHooked = false
@@ -40,8 +57,8 @@ local function EnsureCustom(frame)
     roots[frame] = root
     local container = ns.NewAuraContainer(root, "LEFT", false)
     ns.AddAuraGroup(container, "Hots", "HELPFUL|PLAYER", r.max, ns.AURA_COLORS.none, {
+        includeSpellIDs = SpellSet(),
         isFromPlayerOrPlayerPet = true,
-        maxDuration = 60,
     })
     containers[frame] = container
     return container

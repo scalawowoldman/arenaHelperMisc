@@ -115,6 +115,7 @@ ns.defaults = {
     },
     raidHots = {
         mode = "custom",
+        extraIds = "",
         size = 20,
         max = 6,
         x = -2,
