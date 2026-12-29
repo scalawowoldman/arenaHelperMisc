@@ -215,6 +215,12 @@ env.CompactArenaFrame_Generate = function() end
 env.CompactUnitFrame_UtilSetBuff = function() end
 env.CompactUnitFrame_UpdateAuras = function() end
 env.CompactUnitFrame_SetUnit = function() end
+if os.getenv("AH_FRAMESORT_RESTO") then
+    env.FrameSortApi = { v3 = { Enemy = {
+        GetAssignments = function() return { { Unit = "arena1", Role = "HEALER", SpecId = 105, Source = "Manual" } } end,
+        RegisterAssignmentsChangedCallback = function() return true end,
+    } } }
+end
 env.CompactUnitFrame_UpdateName = function() end
 env.CompactUnitFrame_UpdateHealthColor = function() end
 env.CompactUnitFrame_UpdateCenterStatusIcon = function() end

@@ -87,16 +87,46 @@ function ns.EnemyHasClass(class)
     return false
 end
 
+local function FrameSortAssignments()
+    local api = FrameSortApi and FrameSortApi.v3 and FrameSortApi.v3.Enemy
+    if not (api and api.GetAssignments) then return nil end
+    local ok, list = pcall(api.GetAssignments, api)
+    if not ok or type(list) ~= "table" then return nil end
+    local byUnit = {}
+    for _, entry in ipairs(list) do
+        if type(entry) == "table" and entry.Unit then
+            byUnit[entry.Unit] = entry
+        end
+    end
+    return byUnit
+end
+
 function ns.EnemyHasRestoDruid()
+    local assignments = FrameSortAssignments()
     for i = 1, 3 do
         local unit = "arena" .. i
+        local entry = assignments and assignments[unit]
+        local specId = entry and ns.Readable(entry.SpecId)
+        local role = entry and ns.Readable(entry.Role)
+        if specId == 105 then return true end
         if ns.UnitClassToken(unit) == "DRUID" then
-            local role = ns.Readable(UnitGroupRolesAssigned(unit))
+            if role == nil then
+                role = ns.Readable(UnitGroupRolesAssigned(unit))
+            end
             if role == nil or role == "NONE" or role == "HEALER" then return true end
         end
     end
     return false
 end
+
+ns.OnInit(function()
+    local api = FrameSortApi and FrameSortApi.v3 and FrameSortApi.v3.Enemy
+    if api and api.RegisterAssignmentsChangedCallback then
+        pcall(api.RegisterAssignmentsChangedCallback, api, function()
+            if ns.RefreshPurge then ns.RefreshPurge() end
+        end)
+    end
+end)
 
 local function ResetArenaCache()
     wipe(arenaSlotByName)
