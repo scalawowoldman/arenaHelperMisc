@@ -59,10 +59,6 @@ local function EnsureEnemy(state)
     if a.lifebloomIcon then
         ns.AddAuraGroup(left, "Lifebloom", "HELPFUL", 1, COLORS.buff, { includeSpellIDs = LIFEBLOOM_IDS })
     end
-    local purgeable = a.enemyPurgeable and PurgeableFilter()
-    if purgeable then
-        ns.AddAuraGroup(left, "Purgeable", purgeable, 3, COLORS.external, { maxDuration = 60 })
-    end
     if a.enemyBigCC then
         ns.AddAuraGroup(right, "CrowdControl", "HARMFUL|CROWD_CONTROL", max, COLORS.cc)
     end
@@ -72,6 +68,50 @@ local function EnsureEnemy(state)
     state.enemyAuras = { left, right }
     state.enemyRoots = { LEFT = leftRoot, RIGHT = rightRoot }
     return state.enemyAuras
+end
+
+local function PurgeActive()
+    local mode = ns.db.auras.purgeMode
+    if mode == "always" then return true end
+    if mode ~= "auto" then return false end
+    return ns.EnemyHasRestoDruid()
+end
+
+local function EnsurePurge(state)
+    if state.purgeAuras ~= nil then return state.purgeAuras end
+    local filter = PurgeableFilter()
+    if not filter then
+        state.purgeAuras = false
+        return false
+    end
+    local root = NewRoot(state.uf)
+    local container = ns.NewAuraContainer(root, "CENTER", true)
+    ns.AddAuraGroup(container, "Purgeable", filter, ns.db.auras.purgeMax, COLORS.external, { maxDuration = 60 })
+    state.purgeAuras = container
+    state.purgeRoot = root
+    return container
+end
+
+local function PlacePurge(state)
+    local a = ns.db.auras
+    local root = state.purgeRoot
+    if not root then return end
+    local scale = a.purgeSize / ns.AURA_BASE
+    root:SetScale(scale)
+    root:ClearAllPoints()
+    root:SetPoint("CENTER", state.uf.healthBar or state.uf, "TOP", a.purgeX / scale, a.purgeY / scale)
+end
+
+local function UpdatePurge(state)
+    if state.kind == "enemyPlayer" and not state.hidden and state.unit and PurgeActive() then
+        local container = EnsurePurge(state)
+        if container then
+            PlacePurge(state)
+            ns.ActivateContainer(container, state.unit)
+        end
+    elseif state.purgeAuras then
+        state.purgeAuras:Hide()
+    end
 end
 
 local function EnsureFriendly(state)
@@ -86,6 +126,7 @@ local function EnsureFriendly(state)
 end
 
 local function PlaceAll(state)
+    PlacePurge(state)
     if state.enemyRoots then
         PlaceSide(state.uf, state.enemyRoots.LEFT, "LEFT")
         PlaceSide(state.uf, state.enemyRoots.RIGHT, "RIGHT")
@@ -118,6 +159,10 @@ local function ShowTest(state)
         PlaceAll(state)
         ns.ShowPlaceholders(state.enemyRoots.LEFT, TEST_LEFT, "LEFT", COLORS.defensive)
         ns.ShowPlaceholders(state.enemyRoots.RIGHT, TEST_RIGHT, "RIGHT", COLORS.cc)
+        if EnsurePurge(state) then
+            PlacePurge(state)
+            ns.ShowPlaceholders(state.purgeRoot, { 33763, 774 }, "CENTER", COLORS.external)
+        end
     end
 end
 
@@ -128,6 +173,9 @@ local function HideTest(state)
     end
     if state.friendlyRoot then
         ns.HidePlaceholders(state.friendlyRoot)
+    end
+    if state.purgeRoot then
+        ns.HidePlaceholders(state.purgeRoot)
     end
 end
 
@@ -141,6 +189,7 @@ ns.RegisterPlateModule({
                 Activate(EnsureFriendly(state), state.unit)
             end
         end
+        UpdatePurge(state)
         PlaceAll(state)
         if ns.testMode and state.kind ~= "self" and not state.hidden then
             ShowTest(state)
@@ -149,6 +198,7 @@ ns.RegisterPlateModule({
     Remove = function(_, state)
         Deactivate(state.enemyAuras)
         Deactivate(state.friendlyAuras)
+        if state.purgeAuras then state.purgeAuras:Hide() end
         HideTest(state)
     end,
 })
@@ -162,6 +212,17 @@ ns.OnTestMode(function(on)
         end
     end
 end)
+
+local function RefreshPurge()
+    for _, state in pairs(ns.plateStates) do
+        if state.unit then UpdatePurge(state) end
+    end
+    ns.Log("purge row active=%s", PurgeActive())
+end
+
+ns.RefreshPurge = RefreshPurge
+ns.On("ARENA_OPPONENT_UPDATE", RefreshPurge)
+ns.On("ARENA_PREP_OPPONENT_SPECIALIZATIONS", RefreshPurge)
 
 ns.On("PLAYER_ENTERING_WORLD", function()
     if C_Secrets and C_Secrets.GetSpellAuraSecrecy then

@@ -87,7 +87,7 @@ local units = {
     nameplate4 = { pet = true, hostile = true, ctype = "Demon" },
     nameplate5 = { pet = true, hostile = true, ctype = "Beast" },
     nameplate6 = { hostile = true },
-    arena1 = { player = true, hostile = true, class = "ROGUE", name = "Enemy", realm = "R" },
+    arena1 = { player = true, hostile = true, class = os.getenv("AH_ARENA1") or "ROGUE", name = "Enemy", realm = "R" },
     player = { player = true, class = "MAGE", name = "Me", realm = "R" },
     party1 = { player = true, class = "PRIEST", name = "Heal", realm = "R" },
 }

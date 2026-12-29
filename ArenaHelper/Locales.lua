@@ -3,6 +3,11 @@ local _, ns = ...
 ns.L = setmetatable({}, { __index = function(_, key) return key end })
 
 local zh = {
+    ["Purgeable buffs (Lifebloom)"] = "可驱散 buff（看生命绽放）",
+    ["Show"] = "显示",
+    ["When enemy has a Resto Druid"] = "对面有奶德时",
+    ["Always"] = "始终",
+    ["Disabled"] = "关闭",
     ["commands"] = "命令",
     ["Open settings"] = "打开设置",
     ["Show this list"] = "显示本列表",

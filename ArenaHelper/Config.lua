@@ -58,6 +58,11 @@ ns.defaults = {
         friendlyCCX = 2,
         friendlyCCY = 0,
         enemyPurgeable = false,
+        purgeMode = "auto",
+        purgeSize = 24,
+        purgeMax = 3,
+        purgeX = 0,
+        purgeY = 30,
     },
     sounds = {
         pack = "xyk",
@@ -133,7 +138,7 @@ ns.defaults = {
     },
 }
 
-ns.SCHEMA = 4
+ns.SCHEMA = 5
 
 function ns.Migrate(store)
     local profile = store.profile
@@ -149,6 +154,9 @@ function ns.Migrate(store)
     end
     if schema < 4 then
         profile.auras.lifebloomIcon = false
+    end
+    if schema < 5 then
+        profile.auras.purgeMode = "auto"
     end
     store.schema = ns.SCHEMA
 end

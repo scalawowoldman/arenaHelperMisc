@@ -48,9 +48,12 @@ local PAGES = {
             { key = "auras.friendlyCCX", label = L["  Friendly icon X offset"], min = -60, max = 100, step = 1 },
             { key = "auras.friendlyCCY", label = L["  Friendly icon Y offset"], min = -60, max = 60, step = 1 },
             { button = L["Test mode (on / off)"], run = "ToggleTestMode" },
-            { header = L["Lifebloom (experimental)"] },
-            { key = "auras.lifebloomIcon", label = L["Enemy Lifebloom icon (blocked by Blizzard in arena)"] },
-            { key = "auras.enemyPurgeable", label = L["Enemy purgeable buffs row"] },
+            { header = L["Purgeable buffs (Lifebloom)"] },
+            { key = "auras.purgeMode", label = L["Show"], choices = "PURGE_MODES" },
+            { key = "auras.purgeSize", label = L["  Icon size"], min = 14, max = 48, step = 1 },
+            { key = "auras.purgeMax", label = L["  Max icons"], min = 1, max = 6, step = 1 },
+            { key = "auras.purgeX", label = L["  X offset"], min = -150, max = 150, step = 1 },
+            { key = "auras.purgeY", label = L["  Y offset"], min = -60, max = 120, step = 1 },
         },
     },
     {
@@ -239,6 +242,12 @@ local function Slider(parent, item, y)
     end)
     return 48
 end
+
+ns.PURGE_MODES = {
+    { key = "auto", label = L["When enemy has a Resto Druid"] },
+    { key = "always", label = L["Always"] },
+    { key = "off", label = L["Disabled"] },
+}
 
 ns.DR_ANCHORS = {
     { key = "BOTTOM", label = L["Below bar"] },

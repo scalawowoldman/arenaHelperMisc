@@ -87,6 +87,17 @@ function ns.EnemyHasClass(class)
     return false
 end
 
+function ns.EnemyHasRestoDruid()
+    for i = 1, 3 do
+        local unit = "arena" .. i
+        if ns.UnitClassToken(unit) == "DRUID" then
+            local role = ns.Readable(UnitGroupRolesAssigned(unit))
+            if role == nil or role == "NONE" or role == "HEALER" then return true end
+        end
+    end
+    return false
+end
+
 local function ResetArenaCache()
     wipe(arenaSlotByName)
 end
