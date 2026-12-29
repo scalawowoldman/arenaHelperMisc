@@ -108,7 +108,7 @@ local HELP = {
 
 local function PrintHelp()
     local L = ns.L
-    print("|cff33ccffArenaHelper|r " .. L["commands"] .. ":")
+    print("|cff33ccffArenaHelper|r " .. (C_AddOns.GetAddOnMetadata(addonName, "Version") or "") .. "  " .. L["commands"] .. ":")
     for _, row in ipairs(HELP) do
         print("  |cffffd100" .. row[1] .. "|r  " .. L[row[2]])
     end
