@@ -146,7 +146,7 @@ local zh = {
     ["Top left"] = "左上角",
     ["Bottom left"] = "左下角",
     ["Blizzard frames + countdown numbers"] = "暴雪原生 + 显示倒计时数字",
-    ["Custom (full HoT list)"] = "自绘（完整 HoT 列表）",
+    ["Custom (full HoT list)"] = "自绘（我放的 60 秒内 buff）",
     ["Off"] = "不处理",
     ["Pick a category on the left. Commands: /ah debug  /ah dump  /ah cpu  /ah test"] = "左侧选择功能分类。命令：/ah debug  /ah dump  /ah cpu  /ah test",
 }
