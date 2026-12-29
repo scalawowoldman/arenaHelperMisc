@@ -47,11 +47,15 @@ local function UpdateFrame(frame)
         return
     end
     local connected = ns.Readable(UnitIsConnected(unit))
-    local inRange = unit == "player" or ns.Readable(UnitInRange(unit))
+    local rangeValue, rangeChecked = UnitInRange(unit)
+    local inRange = unit == "player" or ns.Readable(rangeChecked) == false or ns.Readable(rangeValue) ~= false
     local dead = ns.Readable(UnitIsDeadOrGhost(unit))
-    local has = (connected and inRange and not dead) and HasBuff(unit) or nil
+    local has = nil
+    if connected and inRange and not dead then
+        has = HasBuff(unit)
+    end
     local missing = has == false
-    if marks[frame] and marks[frame]:IsShown() ~= missing then
+    if (marks[frame] and marks[frame]:IsShown() or false) ~= missing then
         ns.Log("classbuff %s missing=%s connected=%s range=%s dead=%s", unit, missing, connected, inRange, dead)
     end
     if not missing then

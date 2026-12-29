@@ -88,6 +88,8 @@ local units = {
     nameplate5 = { pet = true, hostile = true, ctype = "Beast" },
     nameplate6 = { hostile = true },
     arena1 = { player = true, hostile = true, class = "ROGUE", name = "Enemy", realm = "R" },
+    player = { player = true, class = "MAGE", name = "Me", realm = "R" },
+    party1 = { player = true, class = "PRIEST", name = "Heal", realm = "R" },
 }
 
 local env = {
