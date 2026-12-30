@@ -245,7 +245,7 @@ local function UpdateName(uf, state)
                 local castBar = ns.CastBar(uf)
                 local icon = castBar and castBar.Icon
                 w.castId:ClearAllPoints()
-                if icon and icon:IsShown() then
+                if type(icon) == "table" and icon:IsShown() then
                     w.castId:SetPoint("CENTER", icon, "CENTER", 0, 0)
                 else
                     w.castId:SetPoint("RIGHT", castBar, "LEFT", -2, 0)
