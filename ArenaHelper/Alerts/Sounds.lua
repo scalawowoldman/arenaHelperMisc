@@ -42,6 +42,42 @@ local ALERTS = {
     { key = "darkTransformation", units = ENEMY, ids = { 377588, 1242654 }, voice = "DarkTransformation" },
     { key = "alterTimeDown", units = ENEMY, ids = { 342246, 110909 }, voice = "alterTimeDown", removed = true },
     { key = "personal", units = { "player" }, ids = { 377362, 378464, 10060 }, file = "PS_Pop" },
+    { key = "trinket", units = ENEMY, ids = { 336126, 42292, 195710, 208683 }, voice = "Trinket" },
+    { key = "shadowmeld", units = ENEMY, ids = { 58984 }, voice = "Shadowmeld" },
+    { key = "stoneform", units = ENEMY, ids = { 65116, 20594 }, voice = "Stoneform" },
+    { key = "fireblood", units = ENEMY, ids = { 265221 }, voice = "Fireblood" },
+    { key = "willOfTheForsaken", units = ENEMY, ids = { 7744 }, voice = "WillOfTheForsaken" },
+    { key = "everyMan", units = ENEMY, ids = { 59752 }, voice = "everyMan" },
+    { key = "sanctuary", units = ENEMY, ids = { 210256 }, voice = "sanctuary" },
+    { key = "feralFrenzy", units = FRIENDLY, ids = { 274837, 274838, 1244079 }, voice = "FeralFrenzy" },
+    { key = "naturesSwiftness", units = ENEMY, ids = { 378081, 443454 }, voice = "NaturesSwiftness" },
+    { key = "havoc", units = FRIENDLY, ids = { 80240 }, voice = "havoc" },
+}
+
+ns.ALERT_SECTIONS = {
+    { name = "General", keys = {
+        { "trinket", "Enemy PvP trinket" },
+        { "shadowmeld", "Enemy Shadowmeld" },
+        { "stoneform", "Enemy Stoneform" },
+        { "fireblood", "Enemy Fireblood" },
+        { "willOfTheForsaken", "Enemy Will of the Forsaken (may not trigger)" },
+        { "everyMan", "Enemy Every Man for Himself (may not trigger)" },
+        { "personal", "I gain Precognition / Nullifying Shroud / Power Infusion (pop)" },
+        { "healerCC", "Healer-in-CC voice" },
+    } },
+    { name = "Warrior", keys = { { "colossusSmash", "Colossus Smash / Warbreaker (on my team)" } } },
+    { name = "Paladin", keys = { { "sanctuary", "Enemy Blessing of Sanctuary" } } },
+    { name = "Death Knight", keys = { { "darkTransformation", "Enemy Dark Transformation" } } },
+    { name = "Rogue", keys = { { "feint", "Enemy Feint" }, { "kingsbane", "Kingsbane (on my team)" } } },
+    { name = "Druid", keys = { { "feralFrenzy", "Feral Frenzy (on my team)" } } },
+    { name = "Shaman", keys = {
+        { "grounding", "Enemy Grounding Totem" },
+        { "naturesSwiftness", "Enemy Nature's Swiftness" },
+        { "devastatingWind", "Enemy Devastating Wind" },
+    } },
+    { name = "Priest", keys = { { "psyfiend", "Enemy Psyfiend (when its nameplate appears)" } } },
+    { name = "Warlock", keys = { { "havoc", "Havoc (on my team)" } } },
+    { name = "Mage", keys = { { "alterTimeDown", "Enemy Alter Time ends" } } },
 }
 
 local handles = {}

@@ -84,19 +84,10 @@ local PAGES = {
     },
     {
         name = L["Voice"],
+        voice = true,
         note = L["Registered on entering arena; changes in combat apply after combat"],
         items = {
             { key = "sounds.pack", label = L["Voice pack"], choices = "VOICE_PACKS" },
-            { key = "sounds.kingsbane", label = L["Kingsbane (on my team)"] },
-            { key = "sounds.colossusSmash", label = L["Colossus Smash / Warbreaker (on my team)"] },
-            { key = "sounds.feint", label = L["Enemy Feint"] },
-            { key = "sounds.grounding", label = L["Enemy Grounding Totem"] },
-            { key = "sounds.psyfiend", label = L["Enemy Psyfiend (when its nameplate appears)"] },
-            { key = "sounds.alterTimeDown", label = L["Enemy Alter Time ends"] },
-            { key = "sounds.personal", label = L["I gain Precognition / Nullifying Shroud / Power Infusion (pop)"] },
-            { key = "sounds.darkTransformation", label = L["Enemy Dark Transformation"] },
-            { key = "sounds.devastatingWind", label = L["Enemy Devastating Wind"] },
-            { key = "sounds.healerCC", label = L["Healer-in-CC voice"] },
             { header = L["Custom alerts"] },
             { key = "sounds.customEnemy", label = L["Enemy gains (spell IDs)"], text = true },
             { key = "sounds.customFriendly", label = L["My team gains (spell IDs)"], text = true },
@@ -166,6 +157,22 @@ local PAGES = {
         },
     },
 }
+
+for _, page in ipairs(PAGES) do
+    if page.voice then
+        local items = { page.items[1] }
+        for _, section in ipairs(ns.ALERT_SECTIONS) do
+            table.insert(items, { header = L[section.name] })
+            for _, entry in ipairs(section.keys) do
+                table.insert(items, { key = "sounds." .. entry[1], label = L[entry[2]] })
+            end
+        end
+        for i = 2, #page.items do
+            table.insert(items, page.items[i])
+        end
+        page.items = items
+    end
+end
 
 local function Get(path)
     local node = ns.db
