@@ -3,6 +3,7 @@ local _, ns = ...
 ns.L = setmetatable({}, { __index = function(_, key) return key end })
 
 local zh = {
+    ["Own debuff rows: CC, dispellable, important (replaces Blizzard debuffs)"] = "自绘 debuff 栏：控制、可驱散、重要（替换暴雪原生 debuff）",
     ["  CC first in debuff row (hides center CC icon, /reload)"] = "  控制排在 debuff 栏最前（会隐藏中间大图标，改后 /reload）",
     ["Enable this group"] = "启用本组",
     ["General"] = "通用",

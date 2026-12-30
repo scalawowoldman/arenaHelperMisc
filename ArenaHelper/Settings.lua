@@ -109,14 +109,7 @@ local PAGES = {
     {
         name = L["Group frames"],
         items = {
-            { key = "raidCC.enabled", label = L["CC icon on group frames"] },
-            { key = "raidCC.size", label = L["  Party size"], min = 16, max = 64, step = 1 },
-            { key = "raidCC.raidSize", label = L["  Raid size"], min = 16, max = 64, step = 1 },
-            { key = "raidCC.anchor", label = L["  Position"], choices = "RAID_ANCHORS" },
-            { key = "raidCC.x", label = L["  X offset"], min = -100, max = 100, step = 1 },
-            { key = "raidCC.y", label = L["  Y offset"], min = -60, max = 60, step = 1 },
-            { key = "raidDebuffs.enabled", label = L["Own debuff row without CC (replaces Blizzard debuffs)"] },
-            { key = "raidDebuffs.ccFirst", label = L["  CC first in debuff row (hides center CC icon, /reload)"] },
+            { key = "raidDebuffs.enabled", label = L["Own debuff rows: CC, dispellable, important (replaces Blizzard debuffs)"] },
             { key = "raidDebuffs.other", label = L["  Upper row"], choices = "DEBUFF_OTHER_MODES" },
             { key = "raidDebuffs.size", label = L["  Size"], min = 14, max = 48, step = 1 },
             { key = "raidDebuffs.max", label = L["  Max per row"], min = 1, max = 6, step = 1 },
@@ -211,11 +204,8 @@ local function Set(path, value)
         end
     elseif section == "raidDebuffs" then
         ns.RefreshRaidDebuffs()
-        ns.RefreshRaidCC()
     elseif section == "trinket" then
         ns.RefreshTrinkets()
-    elseif section == "raidCC" then
-        ns.RefreshRaidCC()
     elseif section == "raidHots" then
         ns.RefreshRaidHots()
     elseif section == "classBuff" then

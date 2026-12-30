@@ -116,18 +116,9 @@ ns.defaults = {
         x = -115,
         y = 48,
     },
-    raidCC = {
-        enabled = true,
-        size = 32,
-        raidSize = 40,
-        anchor = "LEFT",
-        x = 0,
-        y = 0,
-    },
     raidDebuffs = {
         enabled = true,
         other = "important",
-        ccFirst = true,
         size = 24,
         max = 3,
         x = 2,
