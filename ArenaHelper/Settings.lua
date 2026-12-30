@@ -18,6 +18,8 @@ local PAGES = {
             { key = "plates.arenaId", label = L["Arena: replace name with arena number"] },
             { key = "plates.arenaSpec", label = L["Arena: show spec next to number"] },
             { key = "plates.arenaIdScale", label = L["Arena number font scale"], min = 1, max = 3, step = 0.1 },
+            { key = "plates.castId", label = L["Arena number on cast bar"] },
+            { key = "plates.castIdSize", label = L["  Cast bar number size (/reload)"], min = 8, max = 30, step = 1 },
             { key = "plates.enemyClassIcon", label = L["Enemy class icon"] },
             { key = "plates.enemyClassIconSize", label = L["Enemy class icon size"], min = 12, max = 48, step = 1 },
             { key = "plates.targetIndicator", label = L["Target arrow"] },

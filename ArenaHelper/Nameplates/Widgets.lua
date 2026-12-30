@@ -124,6 +124,18 @@ local function Ensure(uf, state)
     w.totemIcon = overlay:CreateTexture(nil, "ARTWORK")
     w.totemIcon:SetPoint("BOTTOM", uf.healthBar, "TOP", 0, 16)
 
+    local castBar = ns.CastBar(uf)
+    if castBar then
+        w.castFrame = CreateFrame("Frame", nil, castBar)
+        w.castFrame:SetAllPoints(castBar)
+        w.castFrame:SetFrameLevel((castBar:GetFrameLevel() or 0) + 10)
+        w.castFrame:EnableMouse(false)
+        w.castId = w.castFrame:CreateFontString(nil, "OVERLAY")
+        w.castId:SetFont(STANDARD_TEXT_FONT, ns.db.plates.castIdSize, "THICKOUTLINE")
+        w.castId:SetTextColor(1, 0.82, 0)
+        w.castId:Hide()
+    end
+
     w.events = CreateFrame("Frame")
     w.events:SetScript("OnEvent", function(_, event)
         if not state.unit then return end
@@ -145,6 +157,7 @@ local function HideAll(w)
     w.classIcon:Hide()
     w.target:Hide()
     w.totemIcon:Hide()
+    if w.castId then w.castId:Hide() end
     if w.totemAuras then w.totemAuras:Hide() end
     w.events:UnregisterAllEvents()
 end
@@ -227,6 +240,22 @@ local function UpdateName(uf, state)
     if not name then return end
     if state.kind == "enemyPlayer" then
         state.arenaIndex = p.arenaId and ns.ArenaIndex(state.unit) or nil
+        if w.castId then
+            if state.arenaIndex and p.castId then
+                local castBar = ns.CastBar(uf)
+                local icon = castBar and castBar.Icon
+                w.castId:ClearAllPoints()
+                if icon and icon:IsShown() then
+                    w.castId:SetPoint("CENTER", icon, "CENTER", 0, 0)
+                else
+                    w.castId:SetPoint("RIGHT", castBar, "LEFT", -2, 0)
+                end
+                w.castId:SetText(state.arenaIndex)
+                w.castId:Show()
+            else
+                w.castId:Hide()
+            end
+        end
         if state.arenaIndex then
             name:SetAlpha(0)
             w.id:SetText(state.arenaIndex)
