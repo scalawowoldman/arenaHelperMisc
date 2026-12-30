@@ -197,7 +197,7 @@ local function Attach(uf, index)
     if not display then
         local holder = CreateFrame("Frame", nil, uf)
         holder:SetSize(1, 1)
-        holder:SetFrameStrata("HIGH")
+        holder:SetFrameStrata("MEDIUM")
         holder:SetIgnoreParentAlpha(true)
         display = { holder = holder, icons = {} }
         displays[uf] = display

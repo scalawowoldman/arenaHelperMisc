@@ -46,6 +46,8 @@ local function EnsureEnemy(state)
     local a = ns.db.auras
     local uf = state.uf
     local leftRoot, rightRoot = NewRoot(uf), NewRoot(uf)
+    leftRoot:SetFrameLevel(leftRoot:GetFrameLevel() + 20)
+    rightRoot:SetFrameLevel(rightRoot:GetFrameLevel() + 20)
     local left = ns.NewAuraContainer(leftRoot, "LEFT", true)
     local right = ns.NewAuraContainer(rightRoot, "RIGHT", false)
     local max = a.enemyBigMax
@@ -85,6 +87,7 @@ local function EnsurePurge(state)
         return false
     end
     local root = NewRoot(state.uf)
+    root:SetFrameStrata("MEDIUM")
     local container = ns.NewAuraContainer(root, "CENTER", true)
     ns.AddAuraGroup(container, "Purgeable", filter, ns.db.auras.purgeMax, COLORS.external, { maxDuration = 60 })
     state.purgeAuras = container

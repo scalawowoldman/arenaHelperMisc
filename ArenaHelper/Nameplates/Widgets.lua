@@ -112,7 +112,10 @@ local function Ensure(uf, state)
     w.id:SetTextColor(1, 0.82, 0)
     w.id:SetPoint("LEFT", w.spec, "RIGHT", 4, 0)
 
-    w.classIcon = overlay:CreateTexture(nil, "ARTWORK")
+    w.classFrame = CreateFrame("Frame", nil, uf)
+    w.classFrame:SetAllPoints(uf.healthBar)
+    w.classFrame:EnableMouse(false)
+    w.classIcon = w.classFrame:CreateTexture(nil, "ARTWORK")
     w.classIcon:SetTexture(CLASS_ICONS)
 
     w.target = overlay:CreateTexture(nil, "OVERLAY")
@@ -268,6 +271,7 @@ local function UpdateClassIcon(uf, state)
     else
         w.classIcon:SetPoint("BOTTOM", uf.name or uf.healthBar, "TOP", 0, 2)
     end
+    w.classFrame:SetFrameStrata(friendly and "DIALOG" or "MEDIUM")
     w.classIcon:Show()
 end
 
