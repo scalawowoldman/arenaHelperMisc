@@ -134,6 +134,10 @@ local function Ensure(uf, state)
         w.castId:SetFont(STANDARD_TEXT_FONT, ns.db.plates.castIdSize, "THICKOUTLINE")
         w.castId:SetTextColor(1, 0.82, 0)
         w.castId:Hide()
+        w.castLine = w.castFrame:CreateFontString(nil, "OVERLAY")
+        w.castLine:SetFont(STANDARD_TEXT_FONT, ns.db.plates.castLineSize, "OUTLINE")
+        w.castLine:SetPoint("CENTER", castBar, "CENTER", 0, 0)
+        w.castLine:Hide()
     end
 
     w.events = CreateFrame("Frame")
@@ -141,8 +145,10 @@ local function Ensure(uf, state)
         if not state.unit then return end
         if event == "UNIT_HEALTH" or event == "UNIT_MAXHEALTH" then
             UpdateHealthText(state)
-        else
+        elseif state.kind == "enemyTotem" then
             ns.UpdateTotem(uf, state)
+        else
+            ns.UpdateCastLine(uf, state)
         end
     end)
 
@@ -158,6 +164,11 @@ local function HideAll(w)
     w.target:Hide()
     w.totemIcon:Hide()
     if w.castId then w.castId:Hide() end
+    if w.castLine then w.castLine:Hide() end
+    if w.castTicker then
+        w.castTicker:Cancel()
+        w.castTicker = nil
+    end
     if w.totemAuras then w.totemAuras:Hide() end
     w.events:UnregisterAllEvents()
 end
@@ -231,6 +242,53 @@ local function UpdateTarget()
     targetState = state
     PlaceTarget(state)
     state.w.target:Show()
+end
+
+local function CastInfo(unit)
+    local name = UnitCastingInfo(unit)
+    if name ~= nil then
+        return name, UnitCastingDuration and UnitCastingDuration(unit)
+    end
+    name = UnitChannelInfo(unit)
+    if name ~= nil then
+        return name, UnitChannelDuration and UnitChannelDuration(unit)
+    end
+    return nil
+end
+
+function ns.UpdateCastLine(uf, state)
+    local w = state.w
+    if not (w and w.castLine and state.unit) then return end
+    local name, duration = CastInfo(state.unit)
+    local castBar = ns.CastBar(uf)
+    if name == nil then
+        w.castLine:Hide()
+        if w.castTicker then
+            w.castTicker:Cancel()
+            w.castTicker = nil
+        end
+        if castBar and castBar.Text then castBar.Text:SetAlpha(ns.db.plates.hideCastText and 0 or 1) end
+        return
+    end
+    if castBar and castBar.Text then castBar.Text:SetAlpha(0) end
+    local index = state.arenaIndex
+    if duration and duration.GetRemainingDuration then
+        if index then
+            w.castLine:SetFormattedText("%d  %s  %.1fs", index, name, duration:GetRemainingDuration())
+        else
+            w.castLine:SetFormattedText("%s  %.1fs", name, duration:GetRemainingDuration())
+        end
+        if not w.castTicker then
+            w.castTicker = C_Timer.NewTicker(0.1, function()
+                if state.unit then ns.UpdateCastLine(uf, state) end
+            end)
+        end
+    elseif index then
+        w.castLine:SetFormattedText("%d  %s", index, name)
+    else
+        w.castLine:SetText(name)
+    end
+    w.castLine:Show()
 end
 
 local function UpdateName(uf, state)
@@ -345,6 +403,11 @@ ns.RegisterPlateModule({
             return
         end
         ApplyBars(uf, state)
+        if p.castLine and state.kind == "enemyPlayer" and w.castLine then
+            for _, event in ipairs({ "UNIT_SPELLCAST_START", "UNIT_SPELLCAST_STOP", "UNIT_SPELLCAST_FAILED", "UNIT_SPELLCAST_INTERRUPTED", "UNIT_SPELLCAST_CHANNEL_START", "UNIT_SPELLCAST_CHANNEL_STOP", "UNIT_SPELLCAST_EMPOWER_START", "UNIT_SPELLCAST_EMPOWER_STOP" }) do
+                w.events:RegisterUnitEvent(event, state.unit)
+            end
+        end
         if p.healthText and ENEMY_KINDS[state.kind] then
             w.events:RegisterUnitEvent("UNIT_HEALTH", state.unit)
             w.events:RegisterUnitEvent("UNIT_MAXHEALTH", state.unit)
@@ -361,6 +424,7 @@ ns.RegisterPlateModule({
         end
         UpdateClassIcon(uf, state)
         UpdateName(uf, state)
+        if p.castLine and state.kind == "enemyPlayer" then ns.UpdateCastLine(uf, state) end
         if C_NamePlate.GetNamePlateForUnit("target") == state.plate then
             UpdateTarget()
         end

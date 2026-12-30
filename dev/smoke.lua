@@ -101,7 +101,7 @@ local env = {
         end
     end,
     CreateFrame = NewFrame,
-    C_Timer = { After = function(_, fn) fn() end },
+    C_Timer = { After = function(_, fn) fn() end, NewTicker = function() return { Cancel = function() end } end, NewTimer = function() return { Cancel = function() end } end },
     C_AddOns = { GetAddOnMetadata = function() return "0.1.0" end, GetNumAddOns = function() return 0 end },
     C_CVar = {
         GetCVar = function(n) return "0" end,
@@ -151,7 +151,9 @@ local env = {
     UnitHealth = function() return 1000 end,
     UnitHealthPercent = function() return 50 end,
     UnitChannelInfo = function(u) return units[u] and units[u].channel and "Psyfiend" or nil end,
-    UnitCastingInfo = function() return nil end,
+    UnitCastingInfo = function(u) return (u == "nameplate1" and os.getenv("AH_CASTING")) and "Cyclone" or nil end,
+    UnitCastingDuration = function() return { GetRemainingDuration = function() return 1.1 end } end,
+    UnitChannelDuration = function() return nil end,
     AbbreviateNumbers = function(n) return tostring(n) end,
     date = os.date,
     print = print,

@@ -3,6 +3,8 @@ local _, ns = ...
 ns.L = setmetatable({}, { __index = function(_, key) return key end })
 
 local zh = {
+    ["Cast bar text: number, spell, time left"] = "施法条文字：编号 技能名 剩余时间",
+    ["  Cast bar text size (/reload)"] = "  施法条文字字号（改后 /reload）",
     ["Arena number on cast bar"] = "施法条上显示竞技场编号",
     ["  Cast bar number size (/reload)"] = "  施法条编号字号（改后 /reload）",
     ["Own debuff rows: CC, dispellable, important (replaces Blizzard debuffs)"] = "自绘 debuff 栏：控制、可驱散、重要（替换暴雪原生 debuff）",
