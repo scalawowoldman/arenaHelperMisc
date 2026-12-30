@@ -95,7 +95,7 @@ local function CrowdControlSoundIds()
 end
 
 ns.RegisterSoundProvider(function()
-    if not (ns.db.healerCC.enabled and ns.db.sounds.healerCC) then return end
+    if not (ns.db.healerCC.enabled and ns.SoundEnabled("healerCC")) then return end
     local file = ns.VoiceFile("HealerCcAlert")
     for _, unit in ipairs(PARTY) do
         if IsHealer(unit) then

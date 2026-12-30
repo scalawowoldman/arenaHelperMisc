@@ -3,6 +3,7 @@ local _, ns = ...
 ns.L = setmetatable({}, { __index = function(_, key) return key end })
 
 local zh = {
+    ["Enable this group"] = "启用本组",
     ["General"] = "通用",
     ["Warrior"] = "战士",
     ["Paladin"] = "圣骑士",

@@ -163,6 +163,7 @@ for _, page in ipairs(PAGES) do
         local items = { page.items[1] }
         for _, section in ipairs(ns.ALERT_SECTIONS) do
             table.insert(items, { header = L[section.name] })
+            table.insert(items, { key = "sounds." .. section.toggle, label = L["Enable this group"] })
             for _, entry in ipairs(section.keys) do
                 table.insert(items, { key = "sounds." .. entry[1], label = L[entry[2]] })
             end

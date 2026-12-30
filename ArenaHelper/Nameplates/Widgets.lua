@@ -276,7 +276,7 @@ function ns.UpdateTotem(uf, state)
     local w = state.w
     if state.kind ~= "enemyTotem" or not p.totemIndicator then return end
     local kind = TotemType(state.unit)
-    if kind == "psyfiend" and state.totemType ~= "psyfiend" and ns.db.sounds.psyfiend and (ns.InArena() or ns.db.sounds.everywhere) then
+    if kind == "psyfiend" and state.totemType ~= "psyfiend" and ns.SoundEnabled("psyfiend") and (ns.InArena() or ns.db.sounds.everywhere) then
         ns.PlayVoice("psyfiend")
     end
     state.totemType = kind

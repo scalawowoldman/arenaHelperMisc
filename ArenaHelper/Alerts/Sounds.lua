@@ -55,7 +55,7 @@ local ALERTS = {
 }
 
 ns.ALERT_SECTIONS = {
-    { name = "General", keys = {
+    { name = "General", toggle = "groupGeneral", keys = {
         { "trinket", "Enemy PvP trinket" },
         { "shadowmeld", "Enemy Shadowmeld" },
         { "stoneform", "Enemy Stoneform" },
@@ -65,20 +65,33 @@ ns.ALERT_SECTIONS = {
         { "personal", "I gain Precognition / Nullifying Shroud / Power Infusion (pop)" },
         { "healerCC", "Healer-in-CC voice" },
     } },
-    { name = "Warrior", keys = { { "colossusSmash", "Colossus Smash / Warbreaker (on my team)" } } },
-    { name = "Paladin", keys = { { "sanctuary", "Enemy Blessing of Sanctuary" } } },
-    { name = "Death Knight", keys = { { "darkTransformation", "Enemy Dark Transformation" } } },
-    { name = "Rogue", keys = { { "feint", "Enemy Feint" }, { "kingsbane", "Kingsbane (on my team)" } } },
-    { name = "Druid", keys = { { "feralFrenzy", "Feral Frenzy (on my team)" } } },
-    { name = "Shaman", keys = {
+    { name = "Warrior", toggle = "groupWarrior", keys = { { "colossusSmash", "Colossus Smash / Warbreaker (on my team)" } } },
+    { name = "Paladin", toggle = "groupPaladin", keys = { { "sanctuary", "Enemy Blessing of Sanctuary" } } },
+    { name = "Death Knight", toggle = "groupDeathKnight", keys = { { "darkTransformation", "Enemy Dark Transformation" } } },
+    { name = "Rogue", toggle = "groupRogue", keys = { { "feint", "Enemy Feint" }, { "kingsbane", "Kingsbane (on my team)" } } },
+    { name = "Druid", toggle = "groupDruid", keys = { { "feralFrenzy", "Feral Frenzy (on my team)" } } },
+    { name = "Shaman", toggle = "groupShaman", keys = {
         { "grounding", "Enemy Grounding Totem" },
         { "naturesSwiftness", "Enemy Nature's Swiftness" },
         { "devastatingWind", "Enemy Devastating Wind" },
     } },
-    { name = "Priest", keys = { { "psyfiend", "Enemy Psyfiend (when its nameplate appears)" } } },
-    { name = "Warlock", keys = { { "havoc", "Havoc (on my team)" } } },
-    { name = "Mage", keys = { { "alterTimeDown", "Enemy Alter Time ends" } } },
+    { name = "Priest", toggle = "groupPriest", keys = { { "psyfiend", "Enemy Psyfiend (when its nameplate appears)" } } },
+    { name = "Warlock", toggle = "groupWarlock", keys = { { "havoc", "Havoc (on my team)" } } },
+    { name = "Mage", toggle = "groupMage", keys = { { "alterTimeDown", "Enemy Alter Time ends" } } },
 }
+
+local sectionByKey = {}
+for _, section in ipairs(ns.ALERT_SECTIONS) do
+    for _, entry in ipairs(section.keys) do
+        sectionByKey[entry[1]] = section.toggle
+    end
+end
+
+function ns.SoundEnabled(key)
+    local s = ns.db.sounds
+    local group = sectionByKey[key]
+    return s[key] and (group == nil or s[group] ~= false)
+end
 
 local handles = {}
 local providers = {}
@@ -142,7 +155,7 @@ local function Refresh()
         return
     end
     for _, alert in ipairs(ALERTS) do
-        if s[alert.key] then
+        if ns.SoundEnabled(alert.key) then
             local file = alert.voice and ns.VoiceFile(alert.voice) or ns.SoundFile(alert.file)
             for _, unit in ipairs(alert.units) do
                 for _, id in ipairs(alert.ids) do
