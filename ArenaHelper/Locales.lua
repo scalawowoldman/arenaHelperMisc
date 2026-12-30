@@ -3,6 +3,7 @@ local _, ns = ...
 ns.L = setmetatable({}, { __index = function(_, key) return key end })
 
 local zh = {
+    ["Enemy Devastating Wind"] = "敌方毁灭之风",
     ["Enemy Dark Transformation"] = "敌方黑暗突变",
     ["Custom alerts"] = "自定义提示（技能 ID 逗号分隔，可用 idTip 查 ID）",
     ["Enemy gains (spell IDs)"] = "敌方获得",

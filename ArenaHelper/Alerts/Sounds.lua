@@ -37,6 +37,7 @@ local ALERTS = {
     { key = "colossusSmash", units = FRIENDLY, ids = { 208086 }, voice = "colossusSmash" },
     { key = "feint", units = ENEMY, ids = { 1966 }, voice = "Feint" },
     { key = "grounding", units = ENEMY, ids = { 8178 }, voice = "Grounding" },
+    { key = "devastatingWind", units = ENEMY, ids = { 466772 }, voice = "devastatingWind" },
     { key = "darkTransformation", units = ENEMY_PETS, ids = { 1233448 }, voice = "DarkTransformation" },
     { key = "darkTransformation", units = ENEMY, ids = { 377588, 1242654 }, voice = "DarkTransformation" },
     { key = "alterTimeDown", units = ENEMY, ids = { 342246, 110909 }, voice = "alterTimeDown", removed = true },

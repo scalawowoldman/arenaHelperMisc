@@ -95,6 +95,7 @@ local PAGES = {
             { key = "sounds.alterTimeDown", label = L["Enemy Alter Time ends"] },
             { key = "sounds.personal", label = L["I gain Precognition / Nullifying Shroud / Power Infusion (pop)"] },
             { key = "sounds.darkTransformation", label = L["Enemy Dark Transformation"] },
+            { key = "sounds.devastatingWind", label = L["Enemy Devastating Wind"] },
             { key = "sounds.healerCC", label = L["Healer-in-CC voice"] },
             { header = L["Custom alerts"] },
             { key = "sounds.customEnemy", label = L["Enemy gains (spell IDs)"], text = true },

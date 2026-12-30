@@ -72,6 +72,7 @@ ns.defaults = {
         feint = true,
         grounding = true,
         darkTransformation = true,
+        devastatingWind = true,
         customEnemy = "",
         customFriendly = "",
         customSound = "PS_Alert",
