@@ -42,7 +42,7 @@ local function Update(frame)
         if containers[frame] then containers[frame]:Hide() end
         return
     end
-    if ns.db.raidCC.enabled then
+    if ns.db.raidCC.enabled and not (ns.db.raidDebuffs.enabled and ns.db.raidDebuffs.ccFirst) then
         local container = Ensure(frame)
         Place(frame)
         ns.ActivateContainer(container, frame.unit)

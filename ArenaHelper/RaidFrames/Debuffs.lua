@@ -24,6 +24,9 @@ local function Ensure(frame)
     upper:SetSize(1, 1)
     upper:SetPoint("CENTER", root, "CENTER", 0, ns.AURA_BASE + 2)
     local lower = ns.NewAuraContainer(root, "RIGHT", false)
+    if d.ccFirst then
+        ns.AddAuraGroup(lower, "CrowdControl", "HARMFUL|CROWD_CONTROL", 2, ns.AURA_COLORS.cc)
+    end
     ns.AddAuraGroup(lower, "Dispellable", "HARMFUL|!CROWD_CONTROL|RAID", d.max, ns.AURA_COLORS.external)
     containers[frame] = { lower }
     if d.other ~= "off" then
