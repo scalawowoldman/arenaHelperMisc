@@ -120,6 +120,9 @@ ns.defaults = {
         x = -115,
         y = 48,
     },
+    enemyTargets = {
+        enabled = true,
+    },
     raidDebuffs = {
         enabled = true,
         other = "important",
