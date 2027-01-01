@@ -81,10 +81,14 @@ function ns.ArenaIndex(unit)
 end
 
 function ns.EnemyHasClass(class)
+    local unknown = false
     for i = 1, 3 do
-        if ns.UnitClassToken("arena" .. i) == class then return true end
+        local unit = "arena" .. i
+        local token = ns.UnitClassToken(unit)
+        if token == class then return true end
+        if token == nil and ns.Readable(UnitExists(unit)) ~= false then unknown = true end
     end
-    return false
+    return unknown
 end
 
 local function FrameSortAssignments()
@@ -109,7 +113,9 @@ function ns.EnemyHasRestoDruid()
         local specId = entry and ns.Readable(entry.SpecId)
         local role = entry and ns.Readable(entry.Role)
         if specId == 105 then return true end
-        if ns.UnitClassToken(unit) == "DRUID" then
+        local class = ns.UnitClassToken(unit)
+        if class == nil and ns.Readable(UnitExists(unit)) ~= false and role ~= "DAMAGER" and role ~= "TANK" then return true end
+        if class == "DRUID" then
             if role == nil then
                 role = ns.Readable(UnitGroupRolesAssigned(unit))
             end

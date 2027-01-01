@@ -220,7 +220,7 @@ local function RefreshPurge()
     for _, state in pairs(ns.plateStates) do
         if state.unit then UpdatePurge(state) end
     end
-    ns.Log("purge row active=%s", PurgeActive())
+    ns.Log("purge row active=%s classes=%s,%s,%s", PurgeActive(), ns.UnitClassToken("arena1"), ns.UnitClassToken("arena2"), ns.UnitClassToken("arena3"))
 end
 
 ns.RefreshPurge = RefreshPurge
