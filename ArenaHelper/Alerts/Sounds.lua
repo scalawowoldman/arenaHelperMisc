@@ -52,6 +52,7 @@ local ALERTS = {
     { key = "feralFrenzy", units = FRIENDLY, ids = { 274837, 274838, 1244079 }, voice = "FeralFrenzy" },
     { key = "naturesSwiftness", units = ENEMY, ids = { 378081, 443454 }, voice = "NaturesSwiftness" },
     { key = "havoc", units = FRIENDLY, ids = { 80240 }, voice = "havoc" },
+    { key = "psyfiend", units = FRIENDLY, ids = { 199845 }, voice = "psyfiend" },
 }
 
 ns.ALERT_SECTIONS = {
@@ -75,7 +76,7 @@ ns.ALERT_SECTIONS = {
         { "naturesSwiftness", "Enemy Nature's Swiftness" },
         { "devastatingWind", "Enemy Devastating Wind" },
     } },
-    { name = "Priest", toggle = "groupPriest", keys = { { "psyfiend", "Enemy Psyfiend (when its nameplate appears)" } } },
+    { name = "Priest", toggle = "groupPriest", keys = { { "psyfiend", "Psyfiend (Psyflay on my team)" } } },
     { name = "Warlock", toggle = "groupWarlock", keys = { { "havoc", "Havoc (on my team)" } } },
     { name = "Mage", toggle = "groupMage", keys = { { "alterTimeDown", "Enemy Alter Time ends" } } },
 }

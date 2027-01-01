@@ -3,6 +3,7 @@ local _, ns = ...
 ns.L = setmetatable({}, { __index = function(_, key) return key end })
 
 local zh = {
+    ["Psyfiend (Psyflay on my team)"] = "灵能魔（我方中了精神鞭笞 Psyflay）",
     ["Cast bar text: number, spell, time left"] = "施法条文字：编号 技能名 剩余时间",
     ["  Cast bar text size (/reload)"] = "  施法条文字字号（改后 /reload）",
     ["Arena number on cast bar"] = "施法条上显示竞技场编号",
