@@ -7,13 +7,6 @@ local TEST_LEFT = { 642, 6940, 31884 }
 local TEST_RIGHT = { 118, 236077 }
 local TEST_FRIENDLY = { 853, 5782 }
 
-local function PurgeableFilter()
-    if AuraUtil and AuraUtil.CreateFilterString and AuraUtil.AuraFilters and AuraUtil.AuraFilters.Dispellable then
-        return AuraUtil.CreateFilterString(AuraUtil.AuraFilters.Helpful, AuraUtil.AuraFilters.Dispellable)
-    end
-    return nil
-end
-
 local function NewRoot(uf)
     local root = ns.NewRoot(uf, ns.AURA_BASE)
     root:SetIgnoreParentAlpha(true)
@@ -81,15 +74,10 @@ end
 
 local function EnsurePurge(state)
     if state.purgeAuras ~= nil then return state.purgeAuras end
-    local filter = PurgeableFilter()
-    if not filter then
-        state.purgeAuras = false
-        return false
-    end
     local root = NewRoot(state.uf)
     root:SetFrameStrata("MEDIUM")
     local container = ns.NewAuraContainer(root, "CENTER", true)
-    ns.AddAuraGroup(container, "Purgeable", filter, ns.db.auras.purgeMax, COLORS.external, { maxDuration = 60 })
+    ns.AddAuraGroup(container, "Purgeable", "HELPFUL", ns.db.auras.purgeMax, COLORS.external, { maxDuration = 60, includeDispelTypes = "Magic" })
     state.purgeAuras = container
     state.purgeRoot = root
     return container
