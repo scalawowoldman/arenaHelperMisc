@@ -114,12 +114,6 @@ ns.defaults = {
         x = 4,
         y = 6,
     },
-    castDecode = {
-        enabled = true,
-        number = true,
-        spellFirst = false,
-        gap = 0.15,
-    },
     healerCC = {
         enabled = true,
         size = 100,

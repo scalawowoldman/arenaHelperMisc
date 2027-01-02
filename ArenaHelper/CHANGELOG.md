@@ -1,5 +1,8 @@
 # ArenaHelper Changelog
 
+## 0.8.5 (2027-01-02)
+- Removed the experimental enemy hardcast CC callout. Use Shackled for cast callouts.
+
 ## 0.8.4 (2027-01-01)
 - New: "interrupt success" voice when our team kicks an enemy cast.
 - New: interrupt lockout timer next to the enemy's CC icons on nameplates (exact for your own kick, estimated by class for teammates).
