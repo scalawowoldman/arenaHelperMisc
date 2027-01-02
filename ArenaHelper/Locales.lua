@@ -3,6 +3,15 @@ local _, ns = ...
 ns.L = setmetatable({}, { __index = function(_, key) return key end })
 
 local zh = {
+    ["Enemy hardcast CC callout (TTS, e.g. \"2 Sleep Walk\")"] = "敌方读条控制播报（系统语音，例如“2 梦游”）",
+    ["Announce enemy CC casts"] = "敌方开始读控制时播报",
+    ["  Say arena number first"] = "  先报竞技场编号",
+    ["  TTS voice"] = "  语音",
+    ["  Volume"] = "  音量",
+    ["  Speed"] = "  语速",
+    ["Test callout"] = "试听",
+    ["Game default TTS voice"] = "游戏默认语音",
+    ["Sleep Walk"] = "梦游",
     ["Psyfiend (Psyflay on my team)"] = "灵能魔（我方中了精神鞭笞 Psyflay）",
     ["Cast bar text: number, spell, time left"] = "施法条文字：编号 技能名 剩余时间",
     ["  Cast bar text size (/reload)"] = "  施法条文字字号（改后 /reload）",

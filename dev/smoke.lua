@@ -185,6 +185,13 @@ env.C_UnitAuras = {
     GetUnitAuraBySpellID = function() return nil end,
 }
 env.Enum.UnitAuraSoundTrigger = { Added = 1, Removed = 2 }
+local spoken = {}
+env.C_VoiceChat = {
+    SpeakText = function(voice, text, rate, volume) table.insert(spoken, tostring(text) .. "@" .. tostring(volume)) end,
+    GetTtsVoices = function() return { { voiceID = 0, name = "Huihui" }, { voiceID = 1, name = "Zira" } } end,
+}
+env.C_CurveUtil = { EvaluateColorValueFromBoolean = function(b, t, f) return b and t or f end }
+env.C_Spell.GetSpellName = function(id) return id == 360806 and "Sleep Walk" or ("spell" .. id) end
 env.Enum.PvPMatchState = { Engaged = 3 }
 env.C_PvP = { IsMatchConsideredArena = function() return true end, GetActiveMatchState = function() return 3 end }
 env.C_Spell.IsSpellCrowdControl = function(id) return id % 2 == 0 end
@@ -270,6 +277,9 @@ Fire("UNIT_SPELLCAST_INTERRUPTED", "arena1", "guid", 456, "meGUID")
 Fire("PLAYER_TARGET_CHANGED")
 Fire("PLAYER_FOCUS_CHANGED")
 Fire("UNIT_TARGET", "arena1")
+Fire("UNIT_SPELLCAST_START", "arena1", "cast", 360806)
+ns.TestCastCallout()
+print("spoken: " .. table.concat(spoken, ", "))
 Fire("GROUP_ROSTER_UPDATE")
 Fire("UNIT_AURA", "player")
 ns.db.raidHots.mode = "custom"

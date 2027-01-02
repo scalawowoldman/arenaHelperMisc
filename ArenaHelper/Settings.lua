@@ -92,6 +92,13 @@ local PAGES = {
         note = L["Registered on entering arena; changes in combat apply after combat"],
         items = {
             { key = "sounds.pack", label = L["Voice pack"], choices = "VOICE_PACKS" },
+            { header = L["Enemy hardcast CC callout (TTS, e.g. \"2 Sleep Walk\")"] },
+            { key = "castCallout.enabled", label = L["Announce enemy CC casts"] },
+            { key = "castCallout.number", label = L["  Say arena number first"] },
+            { key = "castCallout.voice", label = L["  TTS voice"], choices = "TTS_VOICES" },
+            { key = "castCallout.volume", label = L["  Volume"], min = 10, max = 100, step = 5 },
+            { key = "castCallout.rate", label = L["  Speed"], min = -5, max = 5, step = 1 },
+            { button = L["Test callout"], run = "TestCastCallout" },
             { header = L["Custom alerts"] },
             { key = "sounds.customEnemy", label = L["Enemy gains (spell IDs)"], text = true },
             { key = "sounds.customFriendly", label = L["My team gains (spell IDs)"], text = true },
