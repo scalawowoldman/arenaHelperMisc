@@ -1,5 +1,9 @@
 # ArenaHelper Changelog
 
+## 0.7.7 (2027-01-01)
+- Removed the experimental enemy hardcast CC callout: Blizzard blocks addons from checking whether an enemy cast is CC.
+- Less debug log spam.
+
 ## 0.7.6 (2027-01-01)
 - Added a language option (Auto / 中文 / English) on the main settings page. Requires `/reload`.
 

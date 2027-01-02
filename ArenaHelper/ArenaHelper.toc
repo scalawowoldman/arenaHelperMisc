@@ -2,7 +2,7 @@
 ## Title: ArenaHelper
 ## Notes: Lightweight arena nameplates and alerts.
 ## Notes-zhCN: 轻量竞技场插件：姓名板控制与递减、图腾高亮、治疗被控提醒与语音播报。
-## Version: 0.7.6
+## Version: 0.7.7
 ## SavedVariables: ArenaHelperDB
 ## Dependencies: Blizzard_AuraContainer
 ## OptionalDeps: FrameSort
@@ -20,7 +20,6 @@ Nameplates/Auras.lua
 Nameplates/DR.lua
 Alerts/Sounds.lua
 Alerts/HealerCC.lua
-Alerts/CastCallout.lua
 RaidFrames/Hots.lua
 RaidFrames/EnemyTargets.lua
 RaidFrames/Debuffs.lua

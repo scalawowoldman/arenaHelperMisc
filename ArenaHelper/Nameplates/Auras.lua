@@ -204,11 +204,16 @@ ns.OnTestMode(function(on)
     end
 end)
 
+local lastPurgeActive
 local function RefreshPurge()
     for _, state in pairs(ns.plateStates) do
         if state.unit then UpdatePurge(state) end
     end
-    ns.Log("purge row active=%s classes=%s,%s,%s", PurgeActive(), ns.UnitClassToken("arena1"), ns.UnitClassToken("arena2"), ns.UnitClassToken("arena3"))
+    local active = PurgeActive()
+    if active ~= lastPurgeActive then
+        lastPurgeActive = active
+        ns.Log("purge row active=%s classes=%s,%s,%s", active, ns.UnitClassToken("arena1"), ns.UnitClassToken("arena2"), ns.UnitClassToken("arena3"))
+    end
 end
 
 ns.RefreshPurge = RefreshPurge

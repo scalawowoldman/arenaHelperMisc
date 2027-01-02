@@ -277,9 +277,7 @@ Fire("UNIT_SPELLCAST_INTERRUPTED", "arena1", "guid", 456, "meGUID")
 Fire("PLAYER_TARGET_CHANGED")
 Fire("PLAYER_FOCUS_CHANGED")
 Fire("UNIT_TARGET", "arena1")
-Fire("UNIT_SPELLCAST_START", "arena1", "cast", 360806)
-ns.TestCastCallout()
-print("spoken: " .. table.concat(spoken, ", "))
+
 Fire("GROUP_ROSTER_UPDATE")
 Fire("UNIT_AURA", "player")
 ns.db.raidHots.mode = "custom"

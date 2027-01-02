@@ -106,13 +106,6 @@ ns.defaults = {
         personal = true,
         healerCC = true,
     },
-    castCallout = {
-        enabled = true,
-        number = true,
-        voice = -1,
-        volume = 100,
-        rate = 0,
-    },
     healerCC = {
         enabled = true,
         size = 100,

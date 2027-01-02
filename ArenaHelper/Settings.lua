@@ -92,13 +92,6 @@ local PAGES = {
         note = "Registered on entering arena; changes in combat apply after combat",
         items = {
             { key = "sounds.pack", label = "Voice pack", choices = "VOICE_PACKS" },
-            { header = "Enemy hardcast CC callout (TTS, e.g. \"2 Sleep Walk\")" },
-            { key = "castCallout.enabled", label = "Announce enemy CC casts" },
-            { key = "castCallout.number", label = "  Say arena number first" },
-            { key = "castCallout.voice", label = "  TTS voice", choices = "TTS_VOICES" },
-            { key = "castCallout.volume", label = "  Volume", min = 10, max = 100, step = 5 },
-            { key = "castCallout.rate", label = "  Speed", min = -5, max = 5, step = 1 },
-            { button = "Test callout", run = "TestCastCallout" },
             { header = "Custom alerts" },
             { key = "sounds.customEnemy", label = "Enemy gains (spell IDs)", text = true },
             { key = "sounds.customFriendly", label = "My team gains (spell IDs)", text = true },
