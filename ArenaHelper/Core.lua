@@ -64,6 +64,7 @@ ns.On("ADDON_LOADED", function(_, loaded)
     Merge(ArenaHelperDB.profile, ns.defaults)
     ns.Migrate(ArenaHelperDB)
     ns.db = ArenaHelperDB.profile
+    ns.ApplyLanguage(ns.db.language)
     for _, fn in ipairs(initCallbacks) do
         fn()
     end

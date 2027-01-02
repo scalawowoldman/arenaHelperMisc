@@ -21,15 +21,15 @@ ns.CUSTOM_SOUNDS = {
 }
 
 ns.VOICE_PACKS = {
-    { key = "xyk", label = L["Xia Yike (zh)"] },
-    { key = "xyk125", label = L["Xia Yike (zh) 1.25x"] },
-    { key = "xyk150", label = L["Xia Yike (zh) 1.5x"] },
-    { key = "xx", label = L["Xiaoxiao (zh)"] },
-    { key = "xx125", label = L["Xiaoxiao (zh) 1.25x"] },
-    { key = "xx150", label = L["Xiaoxiao (zh) 1.5x"] },
-    { key = "en", label = L["English female"] },
-    { key = "en125", label = L["English female 1.25x"] },
-    { key = "en150", label = L["English female 1.5x"] },
+    { key = "xyk", label = "Xia Yike (zh)" },
+    { key = "xyk125", label = "Xia Yike (zh) 1.25x" },
+    { key = "xyk150", label = "Xia Yike (zh) 1.5x" },
+    { key = "xx", label = "Xiaoxiao (zh)" },
+    { key = "xx125", label = "Xiaoxiao (zh) 1.25x" },
+    { key = "xx150", label = "Xiaoxiao (zh) 1.5x" },
+    { key = "en", label = "English female" },
+    { key = "en125", label = "English female 1.25x" },
+    { key = "en150", label = "English female 1.5x" },
 }
 
 local ALERTS = {

@@ -53,7 +53,7 @@ function ns.TestCastCallout()
 end
 
 ns.OnInit(function()
-    table.insert(ns.TTS_VOICES, { key = -1, label = L["Game default TTS voice"] })
+    table.insert(ns.TTS_VOICES, { key = -1, label = "Game default TTS voice" })
     if C_VoiceChat and C_VoiceChat.GetTtsVoices then
         local ok, voices = pcall(C_VoiceChat.GetTtsVoices)
         if ok and type(voices) == "table" then

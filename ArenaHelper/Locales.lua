@@ -3,6 +3,9 @@ local _, ns = ...
 ns.L = setmetatable({}, { __index = function(_, key) return key end })
 
 local zh = {
+    ["Language (/reload)"] = "语言（改后 /reload）",
+    ["Auto (client language)"] = "自动（跟随客户端）",
+    ["Language changes apply after /reload."] = "语言切换后需要 /reload 生效。",
     ["Enemy hardcast CC callout (TTS, e.g. \"2 Sleep Walk\")"] = "敌方读条控制播报（系统语音，例如“2 梦游”）",
     ["Announce enemy CC casts"] = "敌方开始读控制时播报",
     ["  Say arena number first"] = "  先报竞技场编号",
@@ -196,9 +199,14 @@ local zh = {
     ["Pick a category on the left. Commands: /ah debug  /ah dump  /ah cpu  /ah test"] = "左侧选择功能分类。命令：/ah debug  /ah dump  /ah cpu  /ah test",
 }
 
-local locale = GetLocale()
-if locale == "zhCN" or locale == "zhTW" then
-    for key, value in pairs(zh) do
-        ns.L[key] = value
+function ns.ApplyLanguage(language)
+    local L = ns.L
+    for key in pairs(L) do L[key] = nil end
+    local locale = GetLocale()
+    local useChinese = language == "zhCN" or ((language == nil or language == "auto") and (locale == "zhCN" or locale == "zhTW"))
+    if useChinese then
+        for key, value in pairs(zh) do L[key] = value end
     end
 end
+
+ns.ApplyLanguage("auto")

@@ -2,6 +2,7 @@ local _, ns = ...
 
 ns.defaults = {
     debug = false,
+    language = "auto",
     cvars = {
         enabled = true,
         classColors = true,

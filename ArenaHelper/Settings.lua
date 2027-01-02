@@ -6,180 +6,163 @@ local sliderCount = 0
 
 local PAGES = {
     {
-        name = L["Nameplates"],
-        note = L["Size changes may need /reload"],
+        name = "Nameplates",
+        note = "Size changes may need /reload",
         items = {
-            { key = "plates.enabled", label = L["Enable nameplate module"] },
-            { key = "plates.width", label = L["Health bar width (px)"], min = 60, max = 300, step = 1 },
-            { key = "plates.classicTexture", label = L["Classic health bar texture"] },
-            { key = "plates.healthHeight", label = L["Health bar height"], min = 4, max = 30, step = 0.1 },
-            { key = "plates.healthText", label = L["Enemy health numbers"] },
-            { key = "plates.hideCastText", label = L["Hide cast bar text"] },
-            { key = "plates.arenaId", label = L["Arena: replace name with arena number"] },
-            { key = "plates.arenaSpec", label = L["Arena: show spec next to number"] },
-            { key = "plates.arenaIdScale", label = L["Arena number font scale"], min = 1, max = 3, step = 0.1 },
-            { key = "plates.castId", label = L["Arena number on cast bar"] },
-            { key = "plates.castIdSize", label = L["  Cast bar number size (/reload)"], min = 8, max = 30, step = 1 },
-            { key = "plates.castLine", label = L["Cast bar text: number, spell, time left"] },
-            { key = "plates.castLineSize", label = L["  Cast bar text size (/reload)"], min = 7, max = 20, step = 1 },
-            { key = "plates.enemyClassIcon", label = L["Enemy class icon"] },
-            { key = "plates.enemyClassIconSize", label = L["Enemy class icon size"], min = 12, max = 48, step = 1 },
-            { key = "plates.targetIndicator", label = L["Target arrow"] },
-            { key = "plates.targetIndicatorSize", label = L["Target arrow size"], min = 12, max = 48, step = 1 },
-            { key = "plates.totemIndicator", label = L["Totem / Psyfiend highlight"] },
-            { key = "plates.totemIconSize", label = L["Totem icon size"], min = 16, max = 56, step = 1 },
-            { key = "plates.hideNonHunterPets", label = L["Only show hunter pets (hide demons, ghouls, ...)"] },
-            { key = "plates.friendlyNameGreen", label = L["Green friendly names"] },
-            { key = "plates.friendlyClassIcon", label = L["Friendly class icon"] },
-            { key = "plates.friendlyClassIconSize", label = L["Friendly class icon size"], min = 16, max = 64, step = 1 },
+            { key = "plates.enabled", label = "Enable nameplate module" },
+            { key = "plates.width", label = "Health bar width (px)", min = 60, max = 300, step = 1 },
+            { key = "plates.classicTexture", label = "Classic health bar texture" },
+            { key = "plates.healthHeight", label = "Health bar height", min = 4, max = 30, step = 0.1 },
+            { key = "plates.healthText", label = "Enemy health numbers" },
+            { key = "plates.hideCastText", label = "Hide cast bar text" },
+            { key = "plates.arenaId", label = "Arena: replace name with arena number" },
+            { key = "plates.arenaSpec", label = "Arena: show spec next to number" },
+            { key = "plates.arenaIdScale", label = "Arena number font scale", min = 1, max = 3, step = 0.1 },
+            { key = "plates.castId", label = "Arena number on cast bar" },
+            { key = "plates.castIdSize", label = "  Cast bar number size (/reload)", min = 8, max = 30, step = 1 },
+            { key = "plates.castLine", label = "Cast bar text: number, spell, time left" },
+            { key = "plates.castLineSize", label = "  Cast bar text size (/reload)", min = 7, max = 20, step = 1 },
+            { key = "plates.enemyClassIcon", label = "Enemy class icon" },
+            { key = "plates.enemyClassIconSize", label = "Enemy class icon size", min = 12, max = 48, step = 1 },
+            { key = "plates.targetIndicator", label = "Target arrow" },
+            { key = "plates.targetIndicatorSize", label = "Target arrow size", min = 12, max = 48, step = 1 },
+            { key = "plates.totemIndicator", label = "Totem / Psyfiend highlight" },
+            { key = "plates.totemIconSize", label = "Totem icon size", min = 16, max = 56, step = 1 },
+            { key = "plates.hideNonHunterPets", label = "Only show hunter pets (hide demons, ghouls, ...)" },
+            { key = "plates.friendlyNameGreen", label = "Green friendly names" },
+            { key = "plates.friendlyClassIcon", label = "Friendly class icon" },
+            { key = "plates.friendlyClassIconSize", label = "Friendly class icon size", min = 16, max = 64, step = 1 },
         },
     },
     {
-        name = L["Nameplate icons"],
+        name = "Nameplate icons",
         items = {
-            { key = "auras.enemyBig", label = L["Enemy big icons (CC / defensives / offensives)"] },
-            { key = "auras.enemyBigCC", label = L["  Crowd control"] },
-            { key = "auras.enemyBigDisarm", label = L["  Disarms"] },
-            { key = "auras.enemyBigDefensive", label = L["  Big / external defensives"] },
-            { key = "auras.enemyBigImportant", label = L["  Important offensives"] },
-            { key = "auras.enemyBigSize", label = L["  Icon size"], min = 16, max = 64, step = 1 },
-            { key = "auras.enemyBigMax", label = L["  Max per group"], min = 1, max = 8, step = 1 },
-            { key = "auras.friendlyCC", label = L["Friendly CC icons"] },
-            { key = "auras.friendlyCCSize", label = L["  Icon size"], min = 16, max = 64, step = 1 },
-            { key = "auras.enemyBigGap", label = L["  Enemy icon gap from bar"], min = -20, max = 60, step = 1 },
-            { key = "auras.enemyBigY", label = L["  Enemy icon Y offset"], min = -60, max = 60, step = 1 },
-            { key = "auras.friendlyCCMax", label = L["  Max icons"], min = 1, max = 8, step = 1 },
-            { key = "auras.friendlyCCX", label = L["  Friendly icon X offset"], min = -60, max = 100, step = 1 },
-            { key = "auras.friendlyCCY", label = L["  Friendly icon Y offset"], min = -60, max = 60, step = 1 },
-            { button = L["Test mode (on / off)"], run = "ToggleTestMode" },
-            { header = L["Purgeable buffs (Lifebloom)"] },
-            { key = "auras.purgeMode", label = L["Show"], choices = "PURGE_MODES" },
-            { key = "auras.purgeSize", label = L["  Icon size"], min = 14, max = 48, step = 1 },
-            { key = "auras.purgeMax", label = L["  Max icons"], min = 1, max = 6, step = 1 },
-            { key = "auras.purgeX", label = L["  X offset"], min = -150, max = 150, step = 1 },
-            { key = "auras.purgeY", label = L["  Y offset"], min = -60, max = 120, step = 1 },
+            { key = "auras.enemyBig", label = "Enemy big icons (CC / defensives / offensives)" },
+            { key = "auras.enemyBigCC", label = "  Crowd control" },
+            { key = "auras.enemyBigDisarm", label = "  Disarms" },
+            { key = "auras.enemyBigDefensive", label = "  Big / external defensives" },
+            { key = "auras.enemyBigImportant", label = "  Important offensives" },
+            { key = "auras.enemyBigSize", label = "  Icon size", min = 16, max = 64, step = 1 },
+            { key = "auras.enemyBigMax", label = "  Max per group", min = 1, max = 8, step = 1 },
+            { key = "auras.friendlyCC", label = "Friendly CC icons" },
+            { key = "auras.friendlyCCSize", label = "  Icon size", min = 16, max = 64, step = 1 },
+            { key = "auras.enemyBigGap", label = "  Enemy icon gap from bar", min = -20, max = 60, step = 1 },
+            { key = "auras.enemyBigY", label = "  Enemy icon Y offset", min = -60, max = 60, step = 1 },
+            { key = "auras.friendlyCCMax", label = "  Max icons", min = 1, max = 8, step = 1 },
+            { key = "auras.friendlyCCX", label = "  Friendly icon X offset", min = -60, max = 100, step = 1 },
+            { key = "auras.friendlyCCY", label = "  Friendly icon Y offset", min = -60, max = 60, step = 1 },
+            { button = "Test mode (on / off)", run = "ToggleTestMode" },
+            { header = "Purgeable buffs (Lifebloom)" },
+            { key = "auras.purgeMode", label = "Show", choices = "PURGE_MODES" },
+            { key = "auras.purgeSize", label = "  Icon size", min = 14, max = 48, step = 1 },
+            { key = "auras.purgeMax", label = "  Max icons", min = 1, max = 6, step = 1 },
+            { key = "auras.purgeX", label = "  X offset", min = -150, max = 150, step = 1 },
+            { key = "auras.purgeY", label = "  Y offset", min = -60, max = 120, step = 1 },
         },
     },
     {
-        name = L["System CVars"],
+        name = "System CVars",
         items = {
-            { key = "cvars.enabled", label = L["Let ArenaHelper manage nameplate CVars"] },
-            { key = "cvars.classColors", label = L["Class-colored health bars"] },
-            { key = "cvars.friendlyNameOnly", label = L["Friendly name-only plates"] },
-            { key = "cvars.unitFilter", label = L["Only pets and totems (hide guardians, friendly NPCs)"] },
-            { key = "cvars.hideBlizzardPlayerAuras", label = L["Hide Blizzard player nameplate CC / buffs"] },
-            { key = "cvars.scale", label = L["Apply scale settings"] },
-            { key = "cvars.selectedScale", label = L["  Target scale"], min = 1, max = 2.5, step = 0.01 },
-            { key = "cvars.minScale", label = L["  Min scale"], min = 0.5, max = 2, step = 0.01 },
-            { key = "cvars.maxScale", label = L["  Max scale"], min = 0.5, max = 2, step = 0.01 },
+            { key = "cvars.enabled", label = "Let ArenaHelper manage nameplate CVars" },
+            { key = "cvars.classColors", label = "Class-colored health bars" },
+            { key = "cvars.friendlyNameOnly", label = "Friendly name-only plates" },
+            { key = "cvars.unitFilter", label = "Only pets and totems (hide guardians, friendly NPCs)" },
+            { key = "cvars.hideBlizzardPlayerAuras", label = "Hide Blizzard player nameplate CC / buffs" },
+            { key = "cvars.scale", label = "Apply scale settings" },
+            { key = "cvars.selectedScale", label = "  Target scale", min = 1, max = 2.5, step = 0.01 },
+            { key = "cvars.minScale", label = "  Min scale", min = 0.5, max = 2, step = 0.01 },
+            { key = "cvars.maxScale", label = "  Max scale", min = 0.5, max = 2, step = 0.01 },
         },
     },
     {
-        name = L["Diminishing returns"],
+        name = "Diminishing returns",
         items = {
-            { key = "dr.enabled", label = L["Enemy nameplate DR (incl. silence)"] },
-            { key = "dr.setCVar", label = L["Enable Blizzard enemy DR data automatically"] },
-            { key = "dr.size", label = L["  Icon size"], min = 14, max = 48, step = 1 },
-            { key = "dr.anchor", label = L["Position"], choices = "DR_ANCHORS" },
-            { key = "dr.x", label = L["  X offset"], min = -150, max = 150, step = 1 },
-            { key = "dr.y", label = L["  Y offset"], min = -100, max = 100, step = 1 },
-            { button = L["Preview on current target"], run = "PreviewDR" },
+            { key = "dr.enabled", label = "Enemy nameplate DR (incl. silence)" },
+            { key = "dr.setCVar", label = "Enable Blizzard enemy DR data automatically" },
+            { key = "dr.size", label = "  Icon size", min = 14, max = 48, step = 1 },
+            { key = "dr.anchor", label = "Position", choices = "DR_ANCHORS" },
+            { key = "dr.x", label = "  X offset", min = -150, max = 150, step = 1 },
+            { key = "dr.y", label = "  Y offset", min = -100, max = 100, step = 1 },
+            { button = "Preview on current target", run = "PreviewDR" },
         },
     },
     {
-        name = L["Voice"],
+        name = "Voice",
         voice = true,
-        note = L["Registered on entering arena; changes in combat apply after combat"],
+        note = "Registered on entering arena; changes in combat apply after combat",
         items = {
-            { key = "sounds.pack", label = L["Voice pack"], choices = "VOICE_PACKS" },
-            { header = L["Enemy hardcast CC callout (TTS, e.g. \"2 Sleep Walk\")"] },
-            { key = "castCallout.enabled", label = L["Announce enemy CC casts"] },
-            { key = "castCallout.number", label = L["  Say arena number first"] },
-            { key = "castCallout.voice", label = L["  TTS voice"], choices = "TTS_VOICES" },
-            { key = "castCallout.volume", label = L["  Volume"], min = 10, max = 100, step = 5 },
-            { key = "castCallout.rate", label = L["  Speed"], min = -5, max = 5, step = 1 },
-            { button = L["Test callout"], run = "TestCastCallout" },
-            { header = L["Custom alerts"] },
-            { key = "sounds.customEnemy", label = L["Enemy gains (spell IDs)"], text = true },
-            { key = "sounds.customFriendly", label = L["My team gains (spell IDs)"], text = true },
-            { key = "sounds.customSound", label = L["Sound"], choices = "CUSTOM_SOUNDS" },
-            { key = "sounds.everywhere", label = L["Also enable outside arena (testing)"] },
+            { key = "sounds.pack", label = "Voice pack", choices = "VOICE_PACKS" },
+            { header = "Enemy hardcast CC callout (TTS, e.g. \"2 Sleep Walk\")" },
+            { key = "castCallout.enabled", label = "Announce enemy CC casts" },
+            { key = "castCallout.number", label = "  Say arena number first" },
+            { key = "castCallout.voice", label = "  TTS voice", choices = "TTS_VOICES" },
+            { key = "castCallout.volume", label = "  Volume", min = 10, max = 100, step = 5 },
+            { key = "castCallout.rate", label = "  Speed", min = -5, max = 5, step = 1 },
+            { button = "Test callout", run = "TestCastCallout" },
+            { header = "Custom alerts" },
+            { key = "sounds.customEnemy", label = "Enemy gains (spell IDs)", text = true },
+            { key = "sounds.customFriendly", label = "My team gains (spell IDs)", text = true },
+            { key = "sounds.customSound", label = "Sound", choices = "CUSTOM_SOUNDS" },
+            { key = "sounds.everywhere", label = "Also enable outside arena (testing)" },
         },
     },
     {
-        name = L["Healer in CC"],
+        name = "Healer in CC",
         items = {
-            { key = "healerCC.enabled", label = L["Healer-in-CC icon (center screen)"] },
-            { key = "healerCC.text", label = L["  Show text"] },
-            { key = "healerCC.size", label = L["  Size"], min = 20, max = 120, step = 1 },
-            { key = "healerCC.x", label = L["  X position"], min = -800, max = 800, step = 5 },
-            { key = "healerCC.y", label = L["  Y position"], min = -500, max = 500, step = 5 },
-            { button = L["Preview position (8s)"], run = "PreviewHealerCC" },
+            { key = "healerCC.enabled", label = "Healer-in-CC icon (center screen)" },
+            { key = "healerCC.text", label = "  Show text" },
+            { key = "healerCC.size", label = "  Size", min = 20, max = 120, step = 1 },
+            { key = "healerCC.x", label = "  X position", min = -800, max = 800, step = 5 },
+            { key = "healerCC.y", label = "  Y position", min = -500, max = 500, step = 5 },
+            { button = "Preview position (8s)", run = "PreviewHealerCC" },
         },
     },
     {
-        name = L["Group frames"],
+        name = "Group frames",
         items = {
-            { key = "enemyTargets.enabled", label = L["Enemy target markers on group frames"] },
-            { key = "raidDebuffs.enabled", label = L["Own debuff rows: CC, dispellable, important (replaces Blizzard debuffs)"] },
-            { key = "raidDebuffs.other", label = L["  Upper row"], choices = "DEBUFF_OTHER_MODES" },
-            { key = "raidDebuffs.size", label = L["  Size"], min = 14, max = 48, step = 1 },
-            { key = "raidDebuffs.max", label = L["  Max per row"], min = 1, max = 6, step = 1 },
-            { key = "raidDebuffs.x", label = L["  X offset"], min = -30, max = 100, step = 1 },
-            { key = "raidDebuffs.y", label = L["  Y offset"], min = -30, max = 60, step = 1 },
-            { key = "raidHots.mode", label = L["HoT countdown"], choices = "HOT_MODES" },
-            { key = "raidHots.extraIds", label = L["  Extra spell IDs (comma separated, /reload)"], text = true },
-            { key = "raidHots.size", label = L["  Custom icon size"], min = 12, max = 36, step = 1 },
-            { key = "raidHots.max", label = L["  Custom max icons"], min = 1, max = 10, step = 1 },
-            { key = "raidHots.x", label = L["  HoT X offset"], min = -100, max = 30, step = 1 },
-            { key = "raidHots.y", label = L["  HoT Y offset"], min = -30, max = 60, step = 1 },
-            { key = "trinket.enabled", label = L["Teammate trinket CD (right of frame)"] },
-            { key = "trinket.size", label = L["  Size"], min = 14, max = 60, step = 1 },
-            { key = "trinket.x", label = L["  X offset"], min = -60, max = 100, step = 1 },
-            { key = "trinket.y", label = L["  Y offset"], min = -40, max = 40, step = 1 },
-            { button = L["Test mode (on / off)"], run = "ToggleTestMode" },
-            { key = "classBuff.enabled", label = L["Missing class buff reminder"] },
-            { key = "classBuff.size", label = L["  Size"], min = 12, max = 48, step = 1 },
+            { key = "enemyTargets.enabled", label = "Enemy target markers on group frames" },
+            { key = "raidDebuffs.enabled", label = "Own debuff rows: CC, dispellable, important (replaces Blizzard debuffs)" },
+            { key = "raidDebuffs.other", label = "  Upper row", choices = "DEBUFF_OTHER_MODES" },
+            { key = "raidDebuffs.size", label = "  Size", min = 14, max = 48, step = 1 },
+            { key = "raidDebuffs.max", label = "  Max per row", min = 1, max = 6, step = 1 },
+            { key = "raidDebuffs.x", label = "  X offset", min = -30, max = 100, step = 1 },
+            { key = "raidDebuffs.y", label = "  Y offset", min = -30, max = 60, step = 1 },
+            { key = "raidHots.mode", label = "HoT countdown", choices = "HOT_MODES" },
+            { key = "raidHots.extraIds", label = "  Extra spell IDs (comma separated, /reload)", text = true },
+            { key = "raidHots.size", label = "  Custom icon size", min = 12, max = 36, step = 1 },
+            { key = "raidHots.max", label = "  Custom max icons", min = 1, max = 10, step = 1 },
+            { key = "raidHots.x", label = "  HoT X offset", min = -100, max = 30, step = 1 },
+            { key = "raidHots.y", label = "  HoT Y offset", min = -30, max = 60, step = 1 },
+            { key = "trinket.enabled", label = "Teammate trinket CD (right of frame)" },
+            { key = "trinket.size", label = "  Size", min = 14, max = 60, step = 1 },
+            { key = "trinket.x", label = "  X offset", min = -60, max = 100, step = 1 },
+            { key = "trinket.y", label = "  Y offset", min = -40, max = 40, step = 1 },
+            { button = "Test mode (on / off)", run = "ToggleTestMode" },
+            { key = "classBuff.enabled", label = "Missing class buff reminder" },
+            { key = "classBuff.size", label = "  Size", min = 12, max = 48, step = 1 },
         },
     },
     {
-        name = L["Portraits / misc"],
+        name = "Portraits / misc",
         items = {
-            { key = "portrait.enabled", label = L["CC / defensives on portraits"] },
-            { key = "portrait.player", label = L["  Player"] },
-            { key = "portrait.target", label = L["  Target"] },
-            { key = "portrait.focus", label = L["  Focus"] },
-            { key = "portrait.pet", label = L["  Pet"] },
-            { key = "personal.enabled", label = L["Personal buff icons (Precognition / Nullifying Shroud / Power Infusion)"] },
-            { key = "personal.size", label = L["  Size"], min = 20, max = 80, step = 1 },
-            { key = "personal.x", label = L["  X position"], min = -800, max = 800, step = 5 },
-            { key = "personal.y", label = L["  Y position"], min = -500, max = 500, step = 5 },
+            { key = "portrait.enabled", label = "CC / defensives on portraits" },
+            { key = "portrait.player", label = "  Player" },
+            { key = "portrait.target", label = "  Target" },
+            { key = "portrait.focus", label = "  Focus" },
+            { key = "portrait.pet", label = "  Pet" },
+            { key = "personal.enabled", label = "Personal buff icons (Precognition / Nullifying Shroud / Power Infusion)" },
+            { key = "personal.size", label = "  Size", min = 20, max = 80, step = 1 },
+            { key = "personal.x", label = "  X position", min = -800, max = 800, step = 5 },
+            { key = "personal.y", label = "  Y position", min = -500, max = 500, step = 5 },
         },
     },
     {
-        name = L["Debug"],
+        name = "Debug",
         items = {
-            { key = "debug", label = L["Write debug log (saved to SavedVariables on /reload)"] },
+            { key = "debug", label = "Write debug log (saved to SavedVariables on /reload)" },
         },
     },
 }
-
-for _, page in ipairs(PAGES) do
-    if page.voice then
-        local items = { page.items[1] }
-        for _, section in ipairs(ns.ALERT_SECTIONS) do
-            table.insert(items, { header = L[section.name] })
-            table.insert(items, { key = "sounds." .. section.toggle, label = L["Enable this group"] })
-            for _, entry in ipairs(section.keys) do
-                table.insert(items, { key = "sounds." .. entry[1], label = L[entry[2]] })
-            end
-        end
-        for i = 2, #page.items do
-            table.insert(items, page.items[i])
-        end
-        page.items = items
-    end
-end
 
 local function Get(path)
     local node = ns.db
@@ -196,6 +179,10 @@ local function Set(path, value)
         node = node[parts[i]]
     end
     node[parts[#parts]] = value
+    if path == "language" then
+        print("|cff33ccffArenaHelper|r: " .. L["Language changes apply after /reload."])
+        return
+    end
     if InCombatLockdown() then return end
     local section = path:match("^(%w+)")
     if section == "cvars" then
@@ -236,7 +223,7 @@ local function Checkbox(parent, item, y)
     box:SetSize(24, 24)
     box:SetPoint("TOPLEFT", 16, y)
     box.Text:SetFontObject("GameFontHighlight")
-    box.Text:SetText(item.label)
+    box.Text:SetText(L[item.label])
     box:SetChecked(Get(item.key) and true or false)
     box:SetScript("OnClick", function(self)
         local value = not Get(item.key)
@@ -255,7 +242,7 @@ local function Slider(parent, item, y)
     slider:SetValueStep(item.step)
     slider:SetObeyStepOnDrag(true)
     slider:SetValue(Get(item.key))
-    _G[slider:GetName() .. "Text"]:SetText(item.label)
+    _G[slider:GetName() .. "Text"]:SetText(L[item.label])
     _G[slider:GetName() .. "Low"]:SetText(item.min)
     _G[slider:GetName() .. "High"]:SetText(item.max)
     local value = slider:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
@@ -270,39 +257,45 @@ local function Slider(parent, item, y)
     return 48
 end
 
+ns.LANGUAGES = {
+    { key = "auto", label = "Auto (client language)" },
+    { key = "zhCN", label = "中文" },
+    { key = "enUS", label = "English" },
+}
+
 ns.DEBUFF_OTHER_MODES = {
-    { key = "important", label = L["Important debuffs only"] },
-    { key = "all", label = L["All debuffs under 60s"] },
-    { key = "off", label = L["Disabled"] },
+    { key = "important", label = "Important debuffs only" },
+    { key = "all", label = "All debuffs under 60s" },
+    { key = "off", label = "Disabled" },
 }
 
 ns.PURGE_MODES = {
-    { key = "auto", label = L["When enemy has a Resto Druid"] },
-    { key = "always", label = L["Always"] },
-    { key = "off", label = L["Disabled"] },
+    { key = "auto", label = "When enemy has a Resto Druid" },
+    { key = "always", label = "Always" },
+    { key = "off", label = "Disabled" },
 }
 
 ns.DR_ANCHORS = {
-    { key = "BOTTOM", label = L["Below bar"] },
-    { key = "TOP", label = L["Above bar"] },
-    { key = "LEFT", label = L["Left of bar"] },
-    { key = "RIGHT", label = L["Right of bar"] },
+    { key = "BOTTOM", label = "Below bar" },
+    { key = "TOP", label = "Above bar" },
+    { key = "LEFT", label = "Left of bar" },
+    { key = "RIGHT", label = "Right of bar" },
 }
 
 ns.RAID_ANCHORS = {
-    { key = "CENTER", label = L["Center"] },
-    { key = "LEFT", label = L["Left"] },
-    { key = "RIGHT", label = L["Right"] },
-    { key = "TOP", label = L["Top"] },
-    { key = "BOTTOM", label = L["Bottom"] },
-    { key = "TOPLEFT", label = L["Top left"] },
-    { key = "BOTTOMLEFT", label = L["Bottom left"] },
+    { key = "CENTER", label = "Center" },
+    { key = "LEFT", label = "Left" },
+    { key = "RIGHT", label = "Right" },
+    { key = "TOP", label = "Top" },
+    { key = "BOTTOM", label = "Bottom" },
+    { key = "TOPLEFT", label = "Top left" },
+    { key = "BOTTOMLEFT", label = "Bottom left" },
 }
 
 ns.HOT_MODES = {
-    { key = "blizzard", label = L["Blizzard frames + countdown numbers"] },
-    { key = "custom", label = L["Custom (full HoT list)"] },
-    { key = "off", label = L["Off"] },
+    { key = "blizzard", label = "Blizzard frames + countdown numbers" },
+    { key = "custom", label = "Custom (full HoT list)" },
+    { key = "off", label = "Off" },
 }
 
 local function Choice(parent, item, y)
@@ -312,7 +305,7 @@ local function Choice(parent, item, y)
     button:SetPoint("TOPLEFT", 160, y)
     local label = parent:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
     label:SetPoint("RIGHT", button, "LEFT", -8, 0)
-    label:SetText(item.label)
+    label:SetText(L[item.label])
     local function Current()
         local value = Get(item.key)
         for i, entry in ipairs(list) do
@@ -322,7 +315,7 @@ local function Choice(parent, item, y)
     end
     local function Paint()
         local _, entry = Current()
-        button:SetText(entry.label)
+        button:SetText(L[entry.label])
     end
     button:SetScript("OnClick", function()
         local i = Current()
@@ -336,7 +329,7 @@ end
 local function TextBox(parent, item, y)
     local label = parent:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
     label:SetPoint("TOPLEFT", 20, y - 4)
-    label:SetText(item.label)
+    label:SetText(L[item.label])
     local box = CreateFrame("EditBox", nil, parent, "InputBoxTemplate")
     box:SetSize(220, 20)
     box:SetPoint("LEFT", label, "RIGHT", 10, 0)
@@ -359,20 +352,20 @@ local function ActionButton(parent, item, y)
     local button = CreateFrame("Button", nil, parent, "UIPanelButtonTemplate")
     button:SetSize(160, 22)
     button:SetPoint("TOPLEFT", 20, y)
-    button:SetText(item.button)
+    button:SetText(L[item.button])
     button:SetScript("OnClick", function() ns[item.run]() end)
     return 30
 end
 
 local function BuildPage(name, note, items)
     local panel = CreateFrame("Frame")
-    panel.name = name
+    panel.name = L[name]
     local title = panel:CreateFontString(nil, "ARTWORK", "GameFontNormalHuge")
     title:SetPoint("TOPLEFT", 16, -12)
-    title:SetText(name)
+    title:SetText(L[name])
     local hint = panel:CreateFontString(nil, "ARTWORK", "GameFontDisableSmall")
     hint:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -4)
-    hint:SetText(note or "")
+    hint:SetText(note and L[note] or "")
     local scroll = CreateFrame("ScrollFrame", nil, panel, "UIPanelScrollFrameTemplate")
     scroll:SetPoint("TOPLEFT", 0, -56)
     scroll:SetPoint("BOTTOMRIGHT", -28, 8)
@@ -384,7 +377,7 @@ local function BuildPage(name, note, items)
         if item.header then
             local header = content:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
             header:SetPoint("TOPLEFT", 12, y - 6)
-            header:SetText(item.header)
+            header:SetText(L[item.header])
             y = y - 32
         elseif item.choices then
             y = y - Choice(content, item, y)
@@ -402,12 +395,32 @@ local function BuildPage(name, note, items)
     return panel
 end
 
+local function ExpandVoicePage()
+    for _, page in ipairs(PAGES) do
+        if page.voice then
+            local items = { page.items[1] }
+            for _, section in ipairs(ns.ALERT_SECTIONS) do
+                table.insert(items, { header = section.name })
+                table.insert(items, { key = "sounds." .. section.toggle, label = "Enable this group" })
+                for _, entry in ipairs(section.keys) do
+                    table.insert(items, { key = "sounds." .. entry[1], label = entry[2] })
+                end
+            end
+            for i = 2, #page.items do
+                table.insert(items, page.items[i])
+            end
+            page.items = items
+        end
+    end
+end
+
 local function Build()
-    local main = BuildPage("ArenaHelper", L["Pick a category on the left. Type /ah help for commands."], {})
+    ExpandVoicePage()
+    local main = BuildPage("ArenaHelper", "Pick a category on the left. Type /ah help for commands.", { { key = "language", label = "Language (/reload)", choices = "LANGUAGES" } })
     category = Settings.RegisterCanvasLayoutCategory(main, main.name)
     for _, page in ipairs(PAGES) do
         local panel = BuildPage(page.name, page.note, page.items)
-        Settings.RegisterCanvasLayoutSubcategory(category, panel, page.name)
+        Settings.RegisterCanvasLayoutSubcategory(category, panel, L[page.name])
     end
     Settings.RegisterAddOnCategory(category)
 end
