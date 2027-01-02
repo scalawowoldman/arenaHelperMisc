@@ -77,7 +77,7 @@ local function EnsurePurge(state)
     local root = NewRoot(state.uf)
     root:SetFrameStrata("MEDIUM")
     local container = ns.NewAuraContainer(root, "CENTER", true)
-    ns.AddAuraGroup(container, "Purgeable", "HELPFUL|!IMPORTANT|!BIG_DEFENSIVE|!EXTERNAL_DEFENSIVE", ns.db.auras.purgeMax, COLORS.external, { maxDuration = 60, includeDispelTypes = "Magic" })
+    ns.AddAuraGroup(container, "Purgeable", "HELPFUL|DISPELLABLE|!IMPORTANT|!BIG_DEFENSIVE|!EXTERNAL_DEFENSIVE", ns.db.auras.purgeMax, COLORS.external, { maxDuration = 60, includeDispelTypes = { Magic = true } })
     state.purgeAuras = container
     state.purgeRoot = root
     return container
