@@ -2,7 +2,6 @@ local _, ns = ...
 local L = ns.L
 
 local INDEX = { arena1 = 1, arena2 = 2, arena3 = 3 }
-local NUMBERS = { "1", "2", "3" }
 
 local lastSpoken = {}
 
@@ -42,14 +41,14 @@ local function OnCast(unit, spellID)
     local volume = C_CurveUtil.EvaluateColorValueFromBoolean(isCC, c.volume, 0)
     local name = C_Spell.GetSpellName(spellID)
     if c.number then
-        Speak(NUMBERS[index], volume)
+        Speak(tostring(ns.FrameNumber(index)), volume)
     end
     Speak(name, volume)
 end
 
 function ns.TestCastCallout()
     local c = ns.db.castCallout
-    Speak(NUMBERS[2], c.volume)
+    Speak("2", c.volume)
     Speak(C_Spell.GetSpellName(360806) or L["Sleep Walk"], c.volume)
 end
 
