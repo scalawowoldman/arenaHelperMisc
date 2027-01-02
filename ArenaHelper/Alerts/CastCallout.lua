@@ -41,7 +41,7 @@ local function OnCast(unit, spellID)
     local volume = C_CurveUtil.EvaluateColorValueFromBoolean(isCC, c.volume, 0)
     local name = C_Spell.GetSpellName(spellID)
     if c.number then
-        Speak(tostring(ns.FrameNumber(index)), volume)
+        Speak(tostring(index), volume)
     end
     Speak(name, volume)
 end

@@ -271,7 +271,7 @@ function ns.UpdateCastLine(uf, state)
         return
     end
     if castBar and castBar.Text then castBar.Text:SetAlpha(0) end
-    local index = state.arenaIndex and ns.FrameNumber(state.arenaIndex)
+    local index = state.arenaIndex
     if duration and duration.GetRemainingDuration then
         if index then
             w.castLine:SetFormattedText("%d  %s  %.1fs", index, name, duration:GetRemainingDuration())
@@ -308,7 +308,7 @@ local function UpdateName(uf, state)
                 else
                     w.castId:SetPoint("RIGHT", castBar, "LEFT", -2, 0)
                 end
-                w.castId:SetText(ns.FrameNumber(state.arenaIndex))
+                w.castId:SetText(state.arenaIndex)
                 w.castId:Show()
             else
                 w.castId:Hide()
@@ -316,7 +316,7 @@ local function UpdateName(uf, state)
         end
         if state.arenaIndex then
             name:SetAlpha(0)
-            w.id:SetText(ns.FrameNumber(state.arenaIndex))
+            w.id:SetText(state.arenaIndex)
             w.id:Show()
             if p.arenaSpec then
                 w.spec:SetText(SpecName(state.arenaIndex))

@@ -134,16 +134,6 @@ ns.OnInit(function()
     end
 end)
 
-function ns.FrameNumber(index)
-    local api = FrameSortApi and FrameSortApi.v3 and FrameSortApi.v3.Frame
-    if index and api and api.FrameNumberForUnit then
-        local ok, number = pcall(api.FrameNumberForUnit, api, "arena" .. index)
-        number = ok and ns.Readable(number)
-        if type(number) == "number" and number > 0 then return number end
-    end
-    return index
-end
-
 local function ResetArenaCache()
     wipe(arenaSlotByName)
 end
