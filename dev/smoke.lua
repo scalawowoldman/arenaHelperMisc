@@ -123,6 +123,9 @@ local env = {
     AuraContainerSortDirection = { Normal = 1 },
     CustomAuraContainerAuraProcessingPolicy = { None = 0, ProcessAura = 1 },
     CurveConstants = { ScaleTo100 = 1 },
+    RAID_CLASS_COLORS = { WARRIOR = { r = 1, g = 0.5, b = 0.2 }, MAGE = { r = 0.2, g = 0.8, b = 1 } },
+    C_ClassColor = { GetClassColor = function() return { r = 1, g = 1, b = 1 } end },
+    UnitClassBase = function(u) return "ROGUE" end,
     CLASS_ICON_TCOORDS = { ROGUE = { 0, 1, 0, 1 }, PRIEST = { 0, 1, 0, 1 } },
     STANDARD_TEXT_FONT = "font",
     Settings = {
@@ -266,6 +269,7 @@ Fire("UNIT_SPELLCAST_SUCCEEDED", "player", "g", 1766)
 Fire("UNIT_SPELLCAST_INTERRUPTED", "arena1", "guid", 456, "meGUID")
 Fire("PLAYER_TARGET_CHANGED")
 Fire("PLAYER_FOCUS_CHANGED")
+Fire("UNIT_TARGET", "arena1")
 Fire("GROUP_ROSTER_UPDATE")
 Fire("UNIT_AURA", "player")
 ns.db.raidHots.mode = "custom"
