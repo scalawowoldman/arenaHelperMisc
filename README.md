@@ -19,3 +19,6 @@ Copy the `ArenaHelper` folder into `World of Warcraft/_retail_/Interface/AddOns/
 - `lua dev/smoke.lua ArenaHelper` runs the mock-API smoke test
 
 Voice clips: 夏一可 / 晓晓 / English packs from PVP_Sound by DK-姜世离.
+
+## Changelog
+See [ArenaHelper/CHANGELOG.md](ArenaHelper/CHANGELOG.md).
