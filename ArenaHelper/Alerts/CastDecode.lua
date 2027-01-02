@@ -167,15 +167,19 @@ end
 local function OnCast(unit, event, spellID)
     local c = ns.db.castDecode
     if not c.enabled or not (ns.InArena() or ns.db.sounds.everywhere) then return end
+    if type(unit) ~= "string" or issecretvalue(unit) then return end
     local number = UNITS[unit]
+    if not number and unit:find("^nameplate") and ns.Readable(UnitIsPlayer(unit)) and ns.IsHostile(unit) then
+        number = ns.ArenaIndex(unit)
+    end
     if not number then return end
     local fromEvent = spellID
     if spellID == nil then spellID = CastSpellID(unit, event) end
     ns.Log("cast event %s %s event=%s info=%s", unit, event, Describe(fromEvent), Describe(spellID))
     if spellID == nil then return end
     local now = GetTime()
-    if lastCast[unit] and now - lastCast[unit] < 0.3 then return end
-    lastCast[unit] = now
+    if lastCast[number] and now - lastCast[number] < 0.5 then return end
+    lastCast[number] = now
     Submit({ value = spellID, number = number, play = true, label = unit })
 end
 
@@ -189,13 +193,9 @@ end
 
 ns.OnInit(function()
     Build()
-    local pairsOfUnits = { { "arena1", "arena2" }, { "arena3", "arenapet1" }, { "arenapet2", "arenapet3" } }
-    for _, units in ipairs(pairsOfUnits) do
-        local watcher = CreateFrame("Frame")
-        watcher:RegisterUnitEvent("UNIT_SPELLCAST_START", units[1], units[2])
-        watcher:RegisterUnitEvent("UNIT_SPELLCAST_CHANNEL_START", units[1], units[2])
-        watcher:SetScript("OnEvent", function(_, event, unit, _, spellID)
-            OnCast(unit, event, spellID)
+    for _, event in ipairs({ "UNIT_SPELLCAST_START", "UNIT_SPELLCAST_CHANNEL_START" }) do
+        ns.On(event, function(name, unit, _, spellID)
+            OnCast(unit, name, spellID)
         end)
     end
 end)
