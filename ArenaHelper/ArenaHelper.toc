@@ -21,6 +21,7 @@ Nameplates/DR.lua
 Alerts/Sounds.lua
 Alerts/HealerCC.lua
 RaidFrames/Hots.lua
+RaidFrames/EnemyTargets.lua
 RaidFrames/Debuffs.lua
 RaidFrames/Trinket.lua
 RaidFrames/ClassBuff.lua

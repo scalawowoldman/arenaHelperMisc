@@ -113,6 +113,7 @@ local PAGES = {
     {
         name = L["Group frames"],
         items = {
+            { key = "enemyTargets.enabled", label = L["Enemy target markers on group frames"] },
             { key = "raidDebuffs.enabled", label = L["Own debuff rows: CC, dispellable, important (replaces Blizzard debuffs)"] },
             { key = "raidDebuffs.other", label = L["  Upper row"], choices = "DEBUFF_OTHER_MODES" },
             { key = "raidDebuffs.size", label = L["  Size"], min = 14, max = 48, step = 1 },
@@ -206,6 +207,8 @@ local function Set(path, value)
         elseif path == "sounds.pack" then
             PlaySoundFile(ns.VoiceFile("HealerCcAlert"), "Master")
         end
+    elseif section == "enemyTargets" then
+        ns.RefreshEnemyTargets()
     elseif section == "raidDebuffs" then
         ns.RefreshRaidDebuffs()
     elseif section == "trinket" then
