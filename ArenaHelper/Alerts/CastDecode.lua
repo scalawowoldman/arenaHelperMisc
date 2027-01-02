@@ -146,14 +146,33 @@ local function Build()
         entry.barB = NewBar(driver, id + 0.5, id + 1.5, entry, "b")
         table.insert(bank, entry)
     end
-    driver:Hide()
+    phase = "reset"
+    frames = 0
+    driver:Show()
 end
 
-local function OnCast(unit, castGUID, spellID)
+local function Describe(value)
+    if value == nil then return "nil" end
+    if issecretvalue(value) then return "secret" end
+    return tostring(value)
+end
+
+local function CastSpellID(unit, event)
+    if event == "UNIT_SPELLCAST_CHANNEL_START" then
+        return select(8, UnitChannelInfo(unit))
+    end
+    return select(9, UnitCastingInfo(unit))
+end
+
+local function OnCast(unit, event, spellID)
     local c = ns.db.castDecode
     if not c.enabled or not (ns.InArena() or ns.db.sounds.everywhere) then return end
     local number = UNITS[unit]
-    if not number or spellID == nil then return end
+    if not number then return end
+    local fromEvent = spellID
+    if spellID == nil then spellID = CastSpellID(unit, event) end
+    ns.Log("cast event %s %s event=%s info=%s", unit, event, Describe(fromEvent), Describe(spellID))
+    if spellID == nil then return end
     local now = GetTime()
     if lastCast[unit] and now - lastCast[unit] < 0.3 then return end
     lastCast[unit] = now
@@ -175,8 +194,8 @@ ns.OnInit(function()
         local watcher = CreateFrame("Frame")
         watcher:RegisterUnitEvent("UNIT_SPELLCAST_START", units[1], units[2])
         watcher:RegisterUnitEvent("UNIT_SPELLCAST_CHANNEL_START", units[1], units[2])
-        watcher:SetScript("OnEvent", function(_, _, unit, castGUID, spellID)
-            OnCast(unit, castGUID, spellID)
+        watcher:SetScript("OnEvent", function(_, event, unit, _, spellID)
+            OnCast(unit, event, spellID)
         end)
     end
 end)

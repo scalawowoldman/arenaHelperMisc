@@ -326,6 +326,7 @@ ns.TestCastDecode(161356)
 ns.TestCastDecode(118)
 ns.TestCastDecode(5)
 ns.TestCastDecode(999999)
+Fire("UNIT_SPELLCAST_START", "arena2", "guid", 360806)
 for _, fr in ipairs(frames) do
     if fr.scripts.OnUpdate then
         for _ = 1, 40 do fr.scripts.OnUpdate(fr, 0.016) end
