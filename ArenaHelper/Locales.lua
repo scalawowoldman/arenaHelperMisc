@@ -3,6 +3,9 @@ local _, ns = ...
 ns.L = setmetatable({}, { __index = function(_, key) return key end })
 
 local zh = {
+    ["  Say arena number"] = "  报竞技场编号",
+    ["  Spell first, then number (faster)"] = "  先报技能再报编号（更快）",
+    ["  Gap between number and spell (s)"] = "  编号和技能之间的间隔（秒）",
     ["Enemy hardcast CC (experimental), e.g. \"2 Sleep Walk\""] = "敌方读条控制（实验），例如“2 梦游”",
     ["Self-test"] = "自检 + 试听",
     ["Language (/reload)"] = "语言（改后 /reload）",

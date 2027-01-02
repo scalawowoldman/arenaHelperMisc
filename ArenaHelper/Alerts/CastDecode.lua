@@ -56,11 +56,17 @@ local function NewBar(parent, low, high, entry, key)
 end
 
 local function Play(number, clip)
-    if ns.db.castDecode.number and number then
-        PlaySoundFile(ns.SoundFile("num" .. number):gsub("%.ogg$", ".mp3"), "Master")
-        C_Timer.After(0.3, function() PlaySoundFile(ns.VoiceFile(clip), "Master") end)
+    local c = ns.db.castDecode
+    local numberFile = number and (ns.SoundFile("num" .. number):gsub("%.ogg$", ".mp3"))
+    local clipFile = ns.VoiceFile(clip)
+    if not (c.number and numberFile) then
+        PlaySoundFile(clipFile, "Master")
+    elseif c.spellFirst then
+        PlaySoundFile(clipFile, "Master")
+        C_Timer.After(c.gap, function() PlaySoundFile(numberFile, "Master") end)
     else
-        PlaySoundFile(ns.VoiceFile(clip), "Master")
+        PlaySoundFile(numberFile, "Master")
+        C_Timer.After(c.gap, function() PlaySoundFile(clipFile, "Master") end)
     end
 end
 
@@ -178,7 +184,7 @@ local function OnCast(unit, event, spellID)
     ns.Log("cast event %s %s event=%s info=%s", unit, event, Describe(fromEvent), Describe(spellID))
     if spellID == nil then return end
     local now = GetTime()
-    if lastCast[number] and now - lastCast[number] < 0.5 then return end
+    if lastCast[number] and now - lastCast[number] < 0.25 then return end
     lastCast[number] = now
     Submit({ value = spellID, number = number, play = true, label = unit })
 end

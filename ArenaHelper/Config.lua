@@ -109,6 +109,8 @@ ns.defaults = {
     castDecode = {
         enabled = true,
         number = true,
+        spellFirst = false,
+        gap = 0.15,
     },
     healerCC = {
         enabled = true,
