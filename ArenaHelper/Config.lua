@@ -88,6 +88,7 @@ ns.defaults = {
         feralFrenzy = true,
         naturesSwiftness = true,
         havoc = true,
+        interruptSuccess = true,
         groupGeneral = true,
         groupWarrior = true,
         groupPaladin = true,
@@ -105,6 +106,13 @@ ns.defaults = {
         alterTimeDown = true,
         personal = true,
         healerCC = true,
+    },
+    interrupts = {
+        enabled = true,
+        lockout = true,
+        size = 26,
+        x = 4,
+        y = 6,
     },
     castDecode = {
         enabled = true,

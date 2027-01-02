@@ -65,6 +65,7 @@ ns.ALERT_SECTIONS = {
         { "everyMan", "Enemy Every Man for Himself (may not trigger)" },
         { "personal", "I gain Precognition / Nullifying Shroud / Power Infusion (pop)" },
         { "healerCC", "Healer-in-CC voice" },
+        { "interruptSuccess", "Interrupt success (our team)" },
     } },
     { name = "Warrior", toggle = "groupWarrior", keys = { { "colossusSmash", "Colossus Smash / Warbreaker (on my team)" } } },
     { name = "Paladin", toggle = "groupPaladin", keys = { { "sanctuary", "Enemy Blessing of Sanctuary" } } },

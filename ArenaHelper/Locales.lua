@@ -3,6 +3,10 @@ local _, ns = ...
 ns.L = setmetatable({}, { __index = function(_, key) return key end })
 
 local zh = {
+    ["Interrupt success (our team)"] = "我方打断成功",
+    ["Interrupt lockout (after our kick)"] = "反制时间（我方打断后）",
+    ["Track our interrupts"] = "追踪我方打断",
+    ["  Lockout timer next to enemy CC icons"] = "  在敌方控制图标旁显示反制倒计时",
     ["  Say arena number"] = "  报竞技场编号",
     ["  Spell first, then number (faster)"] = "  先报技能再报编号（更快）",
     ["  Gap between number and spell (s)"] = "  编号和技能之间的间隔（秒）",
