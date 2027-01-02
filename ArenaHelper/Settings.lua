@@ -92,6 +92,10 @@ local PAGES = {
         note = "Registered on entering arena; changes in combat apply after combat",
         items = {
             { key = "sounds.pack", label = "Voice pack", choices = "VOICE_PACKS" },
+            { header = "Enemy hardcast CC (experimental), e.g. \"2 Sleep Walk\"" },
+            { key = "castDecode.enabled", label = "Announce enemy CC casts" },
+            { key = "castDecode.number", label = "  Say arena number first" },
+            { button = "Self-test", run = "TestCastDecode" },
             { header = "Custom alerts" },
             { key = "sounds.customEnemy", label = "Enemy gains (spell IDs)", text = true },
             { key = "sounds.customFriendly", label = "My team gains (spell IDs)", text = true },

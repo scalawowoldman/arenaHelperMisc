@@ -3,6 +3,8 @@ local _, ns = ...
 ns.L = setmetatable({}, { __index = function(_, key) return key end })
 
 local zh = {
+    ["Enemy hardcast CC (experimental), e.g. \"2 Sleep Walk\""] = "敌方读条控制（实验），例如“2 梦游”",
+    ["Self-test"] = "自检 + 试听",
     ["Language (/reload)"] = "语言（改后 /reload）",
     ["Auto (client language)"] = "自动（跟随客户端）",
     ["Language changes apply after /reload."] = "语言切换后需要 /reload 生效。",

@@ -1,5 +1,9 @@
 # ArenaHelper Changelog
 
+## 0.8.0 (2027-01-01)
+- New (experimental): enemy hardcast CC callout with arena number, e.g. "2 Sleep Walk", "3 Polymorph", using the Xia Yike voice pack. Covers Cyclone, Roots, Hibernate, Polymorph, Ring of Frost, Hex, Lightning Lasso, Fear, Seduction, Banish, Shadowfury, Mind Control, Shackle Undead, Sleep Walk, Repentance, Turn Evil, Scare Beast. Includes a self-test button.
+- Default voice pack is now Xia Yike 1.5x.
+
 ## 0.7.7 (2027-01-01)
 - Removed the experimental enemy hardcast CC callout: Blizzard blocks addons from checking whether an enemy cast is CC.
 - Less debug log spam.

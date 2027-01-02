@@ -46,6 +46,27 @@ function NewFrame(kind, name, parent, template)
         if opts.initializeFrame then opts.initializeFrame(Permissive("AuraButton")) end
     end
     f.Text = Permissive("Text")
+    if kind == "StatusBar" then
+        f.fill = { owner = f, width = 0 }
+        f.SetMinMaxValues = function(self, lo, hi) self.lo, self.hi = lo, hi end
+        f.GetStatusBarTexture = function(self) return self.fill end
+        f.SetValue = function(self, v)
+            local frac = math.max(0, math.min(1, (v - self.lo) / (self.hi - self.lo)))
+            local w = frac * 100
+            if w ~= self.fill.width then
+                self.fill.width = w
+                for _, probe in ipairs(self.fill.probes or {}) do
+                    if probe.scripts.OnSizeChanged then probe.scripts.OnSizeChanged(probe, w, 4) end
+                end
+            end
+        end
+    end
+    f.SetPoint = function(self, point, rel)
+        if type(rel) == "table" and type(rawget(rel, "owner")) == "table" then
+            rel.probes = rel.probes or {}
+            table.insert(rel.probes, self)
+        end
+    end
     if template == "SpellDiminishStatusTrayItemTemplate" then
         f.Icon = Permissive("Icon")
         f.Cooldown = NewFrame("Cooldown")
@@ -300,6 +321,16 @@ print("sound handles registered: " .. soundHandles)
 env.SlashCmdList.ARENAHELPER("dump")
 env.SlashCmdList.ARENAHELPER("cpu")
 env.SlashCmdList.ARENAHELPER("help")
+ns.TestCastDecode()
+ns.TestCastDecode(161356)
+ns.TestCastDecode(118)
+ns.TestCastDecode(5)
+ns.TestCastDecode(999999)
+for _, fr in ipairs(frames) do
+    if fr.scripts.OnUpdate then
+        for _ = 1, 40 do fr.scripts.OnUpdate(fr, 0.016) end
+    end
+end
 for _, plate in pairs(plates) do
     plate.UnitFrame.HealthBarsContainer.SetHeight(plate.UnitFrame.HealthBarsContainer, 5)
 end

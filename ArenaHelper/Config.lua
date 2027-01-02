@@ -70,7 +70,7 @@ ns.defaults = {
         purgeY = 30,
     },
     sounds = {
-        pack = "xyk",
+        pack = "xyk150",
         everywhere = false,
         kingsbane = true,
         colossusSmash = true,
@@ -105,6 +105,10 @@ ns.defaults = {
         alterTimeDown = true,
         personal = true,
         healerCC = true,
+    },
+    castDecode = {
+        enabled = true,
+        number = true,
     },
     healerCC = {
         enabled = true,
@@ -165,7 +169,7 @@ ns.defaults = {
     },
 }
 
-ns.SCHEMA = 5
+ns.SCHEMA = 6
 
 function ns.Migrate(store)
     local profile = store.profile
@@ -184,6 +188,9 @@ function ns.Migrate(store)
     end
     if schema < 5 then
         profile.auras.purgeMode = "auto"
+    end
+    if schema < 6 then
+        profile.sounds.pack = "xyk150"
     end
     store.schema = ns.SCHEMA
 end
